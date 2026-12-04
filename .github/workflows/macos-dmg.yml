@@ -6,7 +6,9 @@ permissions:
   contents: read
 jobs:
   dmg:
-    runs-on: macos-latest
+    # Intel runner: arm64 macOS runners are often out of capacity, and the dmg is the same either way
+    runs-on: macos-15-intel
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build
@@ -31,8 +33,13 @@ jobs:
           path: qythera-macos.dmg
 
   install:
-    # The one-line installer from qythera.xyz on a real Mac (Apple silicon).
-    runs-on: macos-latest
+    # The one-line installer from qythera.xyz on a real Mac, Intel and Apple silicon.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - name: Install and start the agent
         run: |
