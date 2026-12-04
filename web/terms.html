@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service — Qythera</title>
+<meta name="description" content="The rules for using the Qythera website, wallet and contracts. Short version: it is free, experimental software for a test network, and you alone hold your keys.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qythera">
+<meta property="og:title" content="Terms of Service — Qythera">
+<meta property="og:description" content="The rules for using the Qythera website, wallet and contracts. Short version: it is free, experimental software for a test network, and you alone hold your keys.">
+<meta property="og:url" content="__BASE__/terms">
+<meta property="og:image" content="__BASE__/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qythera: Sign with a key quantum computers can't forge, over a desert sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@qytheragent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}.skip:focus{top:12px}
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC; --ember:#D9542A;
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --wrap:1200px;
+}
+/* Big screens: use the width instead of a fixed 1200px column. */
+@media (min-width:1360px){:root{--wrap:min(1600px,86vw)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;border:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.mark{width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-21 -21 142 142%22%3E%3Cdefs%3E%3ClinearGradient id=%22q00%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q01%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q10%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q11%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q20%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q21%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q30%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q31%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22qf%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBF6EE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E6DCCB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22-21%22 y=%22-21%22 width=%22142%22 height=%22142%22 rx=%2232%22 fill=%22%231B1713%22/%3E%3Cg shape-rendering=%22geometricPrecision%22%3E%3Cpath d=%22M20 20L40 20L60 0L40 0Z%22 fill=%22url(%23q00)%22/%3E%3Cpath d=%22M40 20L40 40L60 20L60 0Z%22 fill=%22url(%23q01)%22/%3E%3Cpath d=%22M60 40L80 40L100 60L80 60Z%22 fill=%22url(%23q10)%22/%3E%3Cpath d=%22M80 20L80 40L100 60L100 40Z%22 fill=%22url(%23q11)%22/%3E%3Cpath d=%22M60 80L80 80L60 100L40 100Z%22 fill=%22url(%23q20)%22/%3E%3Cpath d=%22M60 60L60 80L40 100L40 80Z%22 fill=%22url(%23q21)%22/%3E%3Cpath d=%22M20 60L40 60L20 40L0 40Z%22 fill=%22url(%23q30)%22/%3E%3Cpath d=%22M20 60L20 80L0 60L0 40Z%22 fill=%22url(%23q31)%22/%3E%3Crect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Cpath d=%22M20.4 39.6V20.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 39.6V20.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 79.6V60.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M20.4 79.6V60.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+.links{display:flex;gap:2px;margin:0 auto;font-size:14px}
+.links a{padding:8px 12px;color:var(--muted);text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a.tok{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:6px 13px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);white-space:nowrap}.links a.tok::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}.links a.tok:hover{border-color:var(--ink)}.links a,.menu>button{white-space:nowrap}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:6px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--card);border-color:var(--rule)}.btn.light:hover{border-color:var(--ink)}
+
+.top{padding:64px 24px 40px;border-bottom:1px solid var(--rule)}
+.top h1{font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-.035em}
+.top p{margin-top:14px;color:var(--muted);max-width:56ch}
+
+.doc{display:grid;grid-template-columns:240px 1fr}
+.toc{border-right:1px solid var(--rule);padding:28px 16px}
+.toc nav{position:sticky;top:84px;display:grid;gap:2px;font-size:14px}
+.toc details+details{margin-top:10px}
+.toc summary{font-weight:500;font-size:13px;color:var(--muted);padding:4px 8px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;border-radius:6px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:4px 4px 0 0}
+.toc details:not([open]) summary::after{transform:rotate(-45deg);margin-top:6px}
+.toc summary:hover{color:var(--ink)}
+.toc .grp{display:grid;gap:2px;margin-top:2px}
+.toc a{padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);background:var(--card)}
+.toc input{font:14px var(--sans);padding:7px 10px;margin-bottom:10px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.toc input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.toc .none{font-size:13px;color:var(--muted);padding:0 8px}
+.toc [hidden]{display:none}
+article section.miss{display:none}
+
+article{padding:8px 0 48px;min-width:0}
+article section{padding:36px 40px 8px;scroll-margin-top:60px}
+article section+section{border-top:1px solid var(--rule)}
+h2{font-weight:500;font-size:28px;letter-spacing:-.025em;line-height:1.15}
+h3{font-weight:500;font-size:18px;margin:26px 0 6px}
+article p,article li{max-width:68ch}
+article p{margin-top:12px}
+article ol,article ul{margin-top:12px;padding-left:22px}
+article li{margin-top:8px}
+article li::marker{color:var(--muted)}
+.ui{font-weight:500}
+code{font:14px var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:1px 5px}
+pre{margin-top:14px;font:13px/1.6 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;max-width:100%}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.cmd{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;margin-top:12px;max-width:760px}
+.cmd span{color:var(--muted);font-size:13px}
+.cmd code{padding:8px 10px;border-radius:6px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.callout{margin-top:16px;padding:14px 16px;border-left:2px solid var(--ember);background:var(--card);max-width:68ch;font-size:15px}
+.callout p{margin:0}
+table{margin-top:14px;border-collapse:collapse;font-size:15px;width:100%;max-width:680px}
+table.errs{max-width:820px}.errs td:first-child{width:42%;font-weight:500}
+td{vertical-align:top}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding:40px 24px 32px;border-top:1px solid var(--rule);font-size:14px}
+.foot p{margin-top:8px;color:var(--muted);max-width:30ch}
+.foot b{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr;padding:32px 20px}.foot>div:first-child{grid-column:1/-1}.legal{flex-direction:column;gap:2px;padding:16px 20px}}
+
+@media (max-width:900px){
+  .links{display:none}.nav .wrap{justify-content:space-between}
+  .top{padding:44px 20px 28px}
+  .doc{grid-template-columns:1fr}
+  .toc{border-right:0;border-bottom:1px solid var(--rule);padding:20px}
+  .toc nav{position:static}
+  .toc nav{grid-template-columns:1fr}.toc .grp{grid-template-columns:1fr 1fr}
+  article section{padding:28px 20px 4px}
+  .cmd{grid-template-columns:1fr auto}.cmd span{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.page article{max-width:820px}
+.page .updated{margin-top:10px;font-size:14px;color:var(--muted)}
+.lost{padding:96px 24px 120px;text-align:center}
+.lost .code{font:500 15px var(--mono);color:var(--muted)}
+.lost h1{font-weight:500;font-size:clamp(40px,6vw,72px);letter-spacing:-.035em;line-height:1.02;margin-top:10px}
+.lost p{color:var(--muted);margin:16px auto 0;max-width:44ch}
+.lost .ctas{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+/* Big screens: each section's heading sits in its own column, the text keeps a readable line length. */
+@media (min-width:1360px){
+  article section{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:56px;align-content:start}
+  article section>*{grid-column:2}
+  article section>h2{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:84px;font-size:26px}
+  article section>table{max-width:none}
+}
+</style>
+<style>/* QYTH contract address, filled in by the server once it is published in /admin */
+html:not(.has-ca) .ca-on,.has-ca .ca-off{display:none!important}
+.cachip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);font:500 13px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}.cachip code{font:12px var(--mono);color:var(--muted);border:0;background:none;padding:0}.cachip:hover{border-color:var(--ink)}
+.soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}.soc svg{width:16px;height:16px}.soc:hover{border-color:var(--ink)}@media (max-width:560px){.soc{display:none}}
+@media (max-width:1100px){.cachip{display:none!important}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a>
+    <nav class="links" aria-label="Main">
+      <a href="/try">Try it</a><a href="/docs">Guide</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a class="tok" href="/tokenomics">Tokenomics</a>
+    </nav>
+    <div class="acts">
+      <button class="cachip ca-on" type="button" data-copy="__CA__" aria-label="Copy the QYTH contract address">CA <code>__CA_SHORT__</code></button>
+      <a class="soc" href="https://x.com/qytheragent" target="_blank" rel="noopener" aria-label="Qythera on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"/></svg></a><a class="soc" href="https://github.com/Qytheragent" target="_blank" rel="noopener" aria-label="Qythera on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="btn light" href="/wallet">Open wallet</a>
+      <a class="btn dark" href="/#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page" id="main">
+  <div class="top">
+    <h1>Terms of Service</h1>
+    <p>The rules for using the Qythera website, wallet and contracts. Short version: it is free, experimental software for a test network, and you alone hold your keys.</p>
+    <p class="updated">Last updated 4 December 2026</p>
+  </div>
+  <article>
+    <section>
+      <h2>1. What Qythera is</h2>
+      <p>Qythera is open-source software released under the MIT license. It has two parts: a wallet that runs in your browser, and smart contracts on Robinhood Chain Testnet (the vault, the key factory and the ML-DSA-65 verifier). This website hosts the wallet, the guide and the downloads.</p>
+      <p>By using the website, the wallet or the contracts, you agree to these terms. If you don't agree, don't use them.</p>
+    </section>
+    <section>
+      <h2>2. Unaudited software, and a mainnet beta</h2>
+      <p>Qythera is unaudited software. The contracts and the verifier have not been audited. The wallet works with Robinhood Chain Testnet (chain 46630), where tokens have no value, and with Robinhood Chain mainnet (chain 4663) as a beta. On mainnet a bug in the contracts or the verifier could lose everything in a vault: keep no more than 0.05 ETH in it, and don't rely on it to protect anything you can't afford to lose.</p>
+    </section>
+    <section>
+      <h2>3. You hold your keys</h2>
+      <p>Your owner key, gas key and password never leave your device. We can't see them, reset them or recover them. If you lose your password and your backup file, nobody can open your vault again, including us.</p>
+      <p>We can't freeze a vault, reverse a transaction or move funds on your behalf. The vault obeys whoever holds the owner key.</p>
+    </section>
+    <section>
+      <h2>4. Transactions are final</h2>
+      <p>Actions you sign are recorded on Robinhood Chain and can't be undone. Check the address and amount before you sign. Network fees (gas) are paid to the network, not to us.</p>
+    </section>
+    <section>
+      <h2>5. AI agents and allowances</h2>
+      <p>When you give an agent an allowance, it can spend up to that amount each day without asking you again. You choose which agents to trust and you are responsible for what they spend within the limit you set. You can change or revoke an allowance at any time with your owner key.</p>
+    </section>
+    <section>
+      <h2>6. Using the website fairly</h2>
+      <p>Don't use the website or the software to break the law, to attack this website or anyone else's systems, or to interfere with other people's use of them.</p>
+    </section>
+    <section>
+      <h2>7. Services run by others</h2>
+      <p>Qythera depends on services we don't run: Robinhood Chain and its RPC, faucet and explorer, and Google Fonts on the website. Their own terms apply to them, and we aren't responsible for their availability or behaviour.</p>
+    </section>
+    <section>
+      <h2>8. No warranty</h2>
+      <p>The software is provided "as is", without warranty of any kind, as the MIT license says. We don't promise that it is free of bugs, secure, or always available.</p>
+    </section>
+    <section>
+      <h2>9. Limits on liability</h2>
+      <p>As far as the law allows, we are not liable for any loss that comes from using Qythera, including lost funds, lost keys or failed transactions.</p>
+    </section>
+    <section>
+      <h2>10. Paid plans</h2>
+      <p>Pro and Team are not on sale yet. When they open, their price and terms will be shown before you pay, and the <a href="/refunds">Refund Policy</a> will apply.</p>
+    </section>
+    <section>
+      <h2>11. Changes</h2>
+      <p>We may update these terms. The date at the top shows the latest version. If you keep using Qythera after a change, the new terms apply.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a><p>A post-quantum vault on Robinhood Chain: live on testnet, and in an unaudited mainnet beta capped at 0.05 ETH.</p></div>
+    <div><b>Product</b><ul>
+      <li><a href="/wallet">Open the wallet</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#costs">Costs</a></li>
+    </ul></div>
+    <div><b>Learn</b><ul>
+      <li><a href="/docs">Guide</a></li>
+      <li><a href="/try">Playground</a></li>
+      <li><a href="/benchmark">Benchmark</a></li>
+      <li><a href="/tokenomics">Tokenomics</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul></div>
+    <div><b>Developers</b><ul><li><a href="/docs#agents">Agent payments</a></li><li><a href="/docs#source">Deploy from source</a></li><li><a href="/docs#network">Network details</a></li><li><a href="/docs#troubleshooting">Troubleshooting</a></li></ul></div>
+    <div><b>Legal</b><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refunds">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Qythera · beta</span><span>MIT licensed · unaudited</span></div>
+</footer>
+<script>/* copy the contract address */document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b||!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.innerHTML;b.textContent="Copied";setTimeout(()=>{b.innerHTML=t},1400)})})</script>
+</body>
+</html>

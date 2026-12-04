@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide — Qythera</title>
+<meta name="description" content="Install the Qythera wallet, create a post-quantum vault on Robinhood Chain testnet, send funds and give an AI agent a capped allowance.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qythera">
+<meta property="og:title" content="Guide — Qythera">
+<meta property="og:description" content="Install the Qythera wallet, create a post-quantum vault on Robinhood Chain testnet, send funds and give an AI agent a capped allowance.">
+<meta property="og:url" content="__BASE__/docs">
+<meta property="og:image" content="__BASE__/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qythera: Sign with a key quantum computers can't forge, over a desert sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@qytheragent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}.skip:focus{top:12px}
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC; --ember:#D9542A;
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --wrap:1200px;
+}
+/* Big screens: use the width instead of a fixed 1200px column. */
+@media (min-width:1360px){:root{--wrap:min(1600px,86vw)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;border:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.mark{width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-21 -21 142 142%22%3E%3Cdefs%3E%3ClinearGradient id=%22q00%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q01%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q10%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q11%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q20%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q21%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q30%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q31%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22qf%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBF6EE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E6DCCB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22-21%22 y=%22-21%22 width=%22142%22 height=%22142%22 rx=%2232%22 fill=%22%231B1713%22/%3E%3Cg shape-rendering=%22geometricPrecision%22%3E%3Cpath d=%22M20 20L40 20L60 0L40 0Z%22 fill=%22url(%23q00)%22/%3E%3Cpath d=%22M40 20L40 40L60 20L60 0Z%22 fill=%22url(%23q01)%22/%3E%3Cpath d=%22M60 40L80 40L100 60L80 60Z%22 fill=%22url(%23q10)%22/%3E%3Cpath d=%22M80 20L80 40L100 60L100 40Z%22 fill=%22url(%23q11)%22/%3E%3Cpath d=%22M60 80L80 80L60 100L40 100Z%22 fill=%22url(%23q20)%22/%3E%3Cpath d=%22M60 60L60 80L40 100L40 80Z%22 fill=%22url(%23q21)%22/%3E%3Cpath d=%22M20 60L40 60L20 40L0 40Z%22 fill=%22url(%23q30)%22/%3E%3Cpath d=%22M20 60L20 80L0 60L0 40Z%22 fill=%22url(%23q31)%22/%3E%3Crect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Cpath d=%22M20.4 39.6V20.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 39.6V20.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 79.6V60.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M20.4 79.6V60.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+.links{display:flex;gap:2px;margin:0 auto;font-size:14px}
+.links a{padding:8px 12px;color:var(--muted);text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a.tok{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:6px 13px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);white-space:nowrap}.links a.tok::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}.links a.tok:hover{border-color:var(--ink)}.links a,.menu>button{white-space:nowrap}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:6px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--card);border-color:var(--rule)}.btn.light:hover{border-color:var(--ink)}
+
+.top{padding:64px 24px 40px;border-bottom:1px solid var(--rule)}
+.top h1{font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-.035em}
+.top p{margin-top:14px;color:var(--muted);max-width:56ch}
+
+.doc{display:grid;grid-template-columns:240px 1fr}
+.toc{border-right:1px solid var(--rule);padding:28px 16px}
+.toc nav{position:sticky;top:84px;display:grid;gap:2px;font-size:14px}
+.toc details+details{margin-top:10px}
+.toc summary{font-weight:500;font-size:13px;color:var(--muted);padding:4px 8px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;border-radius:6px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:4px 4px 0 0}
+.toc details:not([open]) summary::after{transform:rotate(-45deg);margin-top:6px}
+.toc summary:hover{color:var(--ink)}
+.toc .grp{display:grid;gap:2px;margin-top:2px}
+.toc a{padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);background:var(--card)}
+.toc input{font:14px var(--sans);padding:7px 10px;margin-bottom:10px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.toc input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.toc .none{font-size:13px;color:var(--muted);padding:0 8px}
+.toc [hidden]{display:none}
+article section.miss{display:none}
+
+article{padding:8px 0 48px;min-width:0}
+article section{padding:36px 40px 8px;scroll-margin-top:60px}
+article section+section{border-top:1px solid var(--rule)}
+h2{font-weight:500;font-size:28px;letter-spacing:-.025em;line-height:1.15}
+h3{font-weight:500;font-size:18px;margin:26px 0 6px}
+article p,article li{max-width:68ch}
+article p{margin-top:12px}
+article ol,article ul{margin-top:12px;padding-left:22px}
+article li{margin-top:8px}
+article li::marker{color:var(--muted)}
+.ui{font-weight:500}
+ol.steps{list-style:none;padding:0;display:grid;gap:8px;counter-reset:step;max-width:640px}
+ol.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;padding:12px 14px;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:6px;max-width:none}
+ol.steps li::before{content:counter(step);grid-row:span 2;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font:500 13px var(--mono);color:var(--muted)}
+ol.steps a{text-decoration:none}ol.steps a:hover b{text-decoration:underline}
+ol.steps b{font-weight:500}ol.steps span{color:var(--muted);font-size:14px}
+a.next{display:inline-flex;gap:6px;margin:22px 0 4px;font-size:14px;color:var(--muted);text-decoration:none}
+a.next b{font-weight:500;color:var(--ink)}a.next:hover b{text-decoration:underline}
+code{font:14px var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:1px 5px}
+pre{margin-top:14px;font:13px/1.6 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;max-width:100%}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.cmd{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;margin-top:12px;max-width:760px}
+.cmd span{color:var(--muted);font-size:13px}
+.cmd code{padding:8px 10px;border-radius:6px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.callout{margin-top:16px;padding:14px 16px;border-left:2px solid var(--ember);background:var(--card);max-width:68ch;font-size:15px}
+.callout p{margin:0}
+table{margin-top:14px;border-collapse:collapse;font-size:15px;width:100%;max-width:680px}
+table.errs{max-width:820px}table.nets{max-width:900px;table-layout:fixed}.nets th:first-child{width:120px}.nets code{word-break:break-all;white-space:normal}.nets td{overflow-wrap:anywhere}
+.models code{white-space:normal}@media (max-width:900px){.models td,.models code{overflow-wrap:anywhere}}
+@media (max-width:900px){.nets th:first-child{width:84px}td a{overflow-wrap:anywhere}td code{word-break:break-all;white-space:normal}}.errs td:first-child{width:42%;font-weight:500}
+td{vertical-align:top}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding:40px 24px 32px;border-top:1px solid var(--rule);font-size:14px}
+.foot p{margin-top:8px;color:var(--muted);max-width:30ch}
+.foot b{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr;padding:32px 20px}.foot>div:first-child{grid-column:1/-1}.legal{flex-direction:column;gap:2px;padding:16px 20px}}
+
+@media (max-width:900px){
+  .links{display:none}.nav .wrap{justify-content:space-between}
+  .top{padding:44px 20px 28px}
+  .doc{grid-template-columns:1fr}
+  .toc{border-right:0;border-bottom:1px solid var(--rule);padding:20px}
+  .toc nav{position:static}
+  .toc nav{grid-template-columns:1fr}.toc .grp{grid-template-columns:1fr 1fr}
+  article section{padding:28px 20px 4px}
+  .cmd{grid-template-columns:1fr auto}.cmd span{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Big screens: each section's heading sits in its own column, the text keeps a readable line length. */
+@media (min-width:1360px){
+  article section{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:56px;align-content:start}
+  article section>*{grid-column:2}
+  article section>h2{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:84px;font-size:26px}
+  article section>table{max-width:none}
+}
+</style>
+<style>/* QYTH contract address, filled in by the server once it is published in /admin */
+html:not(.has-ca) .ca-on,.has-ca .ca-off{display:none!important}
+.cachip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);font:500 13px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}.cachip code{font:12px var(--mono);color:var(--muted);border:0;background:none;padding:0}.cachip:hover{border-color:var(--ink)}
+.soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}.soc svg{width:16px;height:16px}.soc:hover{border-color:var(--ink)}@media (max-width:560px){.soc{display:none}}
+@media (max-width:1100px){.cachip{display:none!important}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a>
+    <nav class="links" aria-label="Main">
+      <a href="/try">Try it</a><a href="/docs" aria-current="page">Guide</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a class="tok" href="/tokenomics">Tokenomics</a>
+    </nav>
+    <div class="acts">
+      <button class="cachip ca-on" type="button" data-copy="__CA__" aria-label="Copy the QYTH contract address">CA <code>__CA_SHORT__</code></button>
+      <a class="soc" href="https://x.com/qytheragent" target="_blank" rel="noopener" aria-label="Qythera on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"/></svg></a><a class="soc" href="https://github.com/Qytheragent" target="_blank" rel="noopener" aria-label="Qythera on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="btn light" href="/wallet">Open wallet</a>
+      <a class="btn dark" href="/#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="top">
+    <h1>Guide</h1>
+    <p>Everything from installing the wallet to giving an AI agent an allowance. Qythera runs on Robinhood Chain Testnet, and on mainnet as a beta. The contracts are not audited: on mainnet, keep at most 0.05 ETH in a vault.</p>
+  </div>
+
+  <div class="doc">
+    <aside class="toc">
+      <nav aria-label="On this page">
+        <input type="search" id="find" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+        <p class="none" id="find-none" hidden></p>
+        <details open><summary>Wallet</summary><div class="grp">
+          <a href="#start">Getting started</a>
+          <a href="#install">Install</a>
+          <a href="#create">Create a wallet</a>
+          <a href="#gas">Fund the gas account</a>
+          <a href="#vault">Create your vault</a>
+          <a href="#send">Send from the vault</a>
+          <a href="#allowance">Agent allowance</a>
+          <a href="#rotate">Rotate the owner key</a>
+          <a href="#backup">Backup and restore</a>
+          <a href="#settings">Settings</a>
+        </div></details>
+        <details open><summary>Agent</summary><div class="grp">
+          <a href="#agent">The terminal agent</a>
+          <a href="#agent-models">Models and keys</a>
+          <a href="#agent-commands">Commands</a>
+          <a href="#agent-permissions">What it may do</a>
+          <a href="#agent-data">Where its data lives</a>
+        </div></details>
+        <details open><summary>Developers</summary><div class="grp">
+          <a href="#agents">Pay x402 APIs from an agent</a>
+          <a href="#source">Deploy from source</a>
+          <a href="#network">Network details</a>
+        </div></details>
+        <details open><summary>Help</summary><div class="grp">
+          <a href="#data">Your data and privacy</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </div></details>
+      </nav>
+    </aside>
+
+    <article>
+      <section id="start">
+        <h2>Getting started</h2>
+        <p>Five steps from nothing to a vault that answers only to your post-quantum key. Use testnet ETH: everything here runs on Robinhood Chain Testnet.</p>
+        <ol class="steps">
+          <li><a href="#install"><b>Install the wallet</b></a><span>One command, a download, or open it in the browser.</span></li>
+          <li><a href="#create"><b>Create a wallet</b></a><span>Pick a password and save the backup file.</span></li>
+          <li><a href="#gas"><b>Fund the gas account</b></a><span>Send it testnet ETH from the faucet; about 0.01 ETH is plenty.</span></li>
+          <li><a href="#vault"><b>Create your vault</b></a><span>The wallet deploys it and registers your ML-DSA-65 key.</span></li>
+          <li><a href="#send"><b>Send from the vault</b></a><span>Sign a transfer on your computer and watch the chain check it.</span></li>
+        </ol>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <p>One command installs both parts of Qythera: the <a href="#agent">terminal agent</a> as the <code>qythera</code> command, and the wallet, a single HTML file that's the same on every system. You can also download either from the <a href="/#download">download section</a>.</p>
+        <div class="cmd"><span>macOS, Linux</span><code id="cmd-sh">curl -fsSL /install.sh | sh</code><button type="button" class="btn light" data-copy="cmd-sh">Copy</button></div>
+        <div class="cmd"><span>Windows PowerShell</span><code id="cmd-ps">irm /install.ps1 | iex</code><button type="button" class="btn light" data-copy="cmd-ps">Copy</button></div>
+        <table>
+          <thead><tr><th>System</th><th>Installs to</th><th>Opens with</th></tr></thead>
+          <tbody>
+            <tr><td>macOS</td><td>Agent: <code>~/.local/bin/qythera</code><br>Wallet: <code>~/Qythera/Qythera.html</code></td><td><code>qythera</code>; the wallet with <code>qythera wallet</code>. Not yet tested on a Mac.</td></tr>
+            <tr><td>Linux</td><td>Agent: <code>~/.local/bin/qythera</code><br>Wallet: <code>~/Qythera/Qythera.html</code></td><td><code>qythera</code>; the wallet with <code>qythera wallet</code>, or Qythera in the app menu</td></tr>
+            <tr><td>Windows</td><td>Agent: <code>%LOCALAPPDATA%\Qythera\bin\qythera.exe</code><br>Wallet: <code>%LOCALAPPDATA%\Qythera\Qythera.html</code></td><td><code>qythera</code> in a new terminal; the wallet with <code>qythera wallet</code>, or Qythera in the Start menu</td></tr>
+          </tbody>
+        </table>
+        <p>Both installers check every download against <a href="/release/SHA256SUMS">SHA256SUMS</a> and install nothing if one doesn't match. They need no admin rights. If <code>~/.local/bin</code> isn't on your PATH, the macOS and Linux installer adds it to your shell's startup file; the Windows installer adds the <code>bin</code> folder to your user PATH. Open a new terminal afterwards. You can also skip installing and <a href="/wallet">open the wallet in your browser</a>.</p>
+        <div class="callout"><p>Use Chrome or Edge. Those are the browsers the wallet has been tested in; Safari and Firefox haven't been tried yet.</p></div>
+      </section>
+
+      <section id="create">
+        <h2>Create a wallet</h2>
+        <ol>
+          <li>Open the wallet and choose <span class="ui">Create a wallet</span>.</li>
+          <li>Pick a password of at least 10 characters. It encrypts your keys on this computer and in the backup file. Nobody can reset it.</li>
+          <li>Confirm that losing both this computer and the backup file, or forgetting the password, means losing the funds. Then choose <span class="ui">Create wallet</span>.</li>
+          <li>Choose <span class="ui">Download backup</span> when the wallet asks, and keep the file somewhere other than this computer.</li>
+        </ol>
+        <p>The wallet now holds two keys: your ML-DSA-65 owner key, which controls the vault, and an ordinary gas account that only pays network fees.</p>
+      </section>
+
+      <section id="gas">
+        <h2>Fund the gas account</h2>
+        <p>Copy the <span class="ui">Gas account</span> address and send it testnet ETH from the <a href="https://faucet.testnet.chain.robinhood.com" target="_blank" rel="noopener">Robinhood Chain faucet</a>. About 0.01 ETH covers creating a vault and many actions after it.</p>
+        <p>The gas account can't move vault funds. If someone gets its key, they can spend its ETH on fees and nothing else.</p>
+      </section>
+
+      <section id="vault">
+        <h2>Create your vault</h2>
+        <p>Choose <span class="ui">Create vault</span>. The wallet deploys your vault and registers your ML-DSA-65 key so each later action needs about 3.8M gas instead of 9.3M. On a network without a verifier yet, it deploys the shared verifier too, about 0.002 testnet ETH in total.</p>
+        <p>If a verifier is already deployed, open <span class="ui">Use a verifier that is already deployed</span> and paste its <code>MLDSAVerifier</code> address before you start.</p>
+        <p>Setup takes several transactions. If it stops halfway, choose <span class="ui">Create vault</span> again and it carries on from where it was.</p>
+        <div class="callout"><p>Download a fresh backup once the vault exists, so the file includes the vault address.</p></div>
+        <p>To fund the vault, send ETH or USDG to the address shown under <span class="ui">Vault</span>. <span class="ui">View on explorer</span> opens it on the testnet explorer.</p>
+      </section>
+
+      <section id="send">
+        <h2>Send from the vault</h2>
+        <ol>
+          <li>Under <span class="ui">Send from vault</span>, enter the receiving address and the amount, and pick ETH or USDG.</li>
+          <li>Choose <span class="ui">Sign and send</span>. Your ML-DSA-65 key signs on this computer and the gas account submits the transaction.</li>
+        </ol>
+        <p>The signature covers the chain, this vault, a nonce, the gas the call gets and a deadline 30 minutes out. Nobody who relays it can change the amount, the receiver or the gas, or reuse it later. The wallet computes what it signs itself instead of trusting the RPC node.</p>
+      </section>
+
+      <section id="allowance">
+        <h2>Agent allowance</h2>
+        <p>An allowance lets an AI agent's ordinary key send one asset from the vault, up to a daily limit, until an end date. The agent never sees your owner key.</p>
+        <ol>
+          <li>Under <span class="ui">Agent allowance</span>, enter the agent's address, the daily limit, the asset (USDG or ETH) and how many days it lasts (1 to 365).</li>
+          <li>Choose <span class="ui">Sign and set allowance</span>.</li>
+          <li>To stop it, choose <span class="ui">Revoke allowance</span>. One owner signature ends it right away.</li>
+        </ol>
+        <p>The limit resets each day at midnight UTC, so around midnight an agent can spend up to two days' limit within a few minutes. A vault has one allowance at a time; setting a new one replaces the old.</p>
+      </section>
+
+      <section id="rotate">
+        <h2>Rotate the owner key</h2>
+        <p>Rotating replaces your ML-DSA-65 owner key with a new one. The vault keeps its address, its funds and its agent allowance; signatures from the old key stop working. Do it if you think the key, or a backup file and its password, may have leaked.</p>
+        <ol>
+          <li>Under <span class="ui">Owner key</span>, enter your password and choose <span class="ui">Rotate owner key</span>.</li>
+          <li>The wallet makes a new key and saves it, encrypted, before anything is sent. Your current key then signs the switch: about 4.2M gas.</li>
+          <li>The wallet registers the new key in two more transactions, so later actions stay at about 3.8M gas instead of 9.3M.</li>
+          <li>Choose <span class="ui">Download backup</span> straight away.</li>
+        </ol>
+        <div class="callout"><p>Backup files saved before the rotation hold the old key, which no longer controls the vault. Keep the new backup and delete the old ones.</p></div>
+        <p>If the wallet closes halfway, nothing is lost. The next time you unlock it, it asks the vault which key it answers to and keeps that one. If registering stops, the button reads <span class="ui">Finish registering the new key</span>.</p>
+      </section>
+
+      <section id="backup">
+        <h2>Backup and restore</h2>
+        <p>The backup file holds your keys encrypted with your password, plus your vault address. <span class="ui">Download backup</span> under <span class="ui">Backup and settings</span> saves a new copy at any time.</p>
+        <p>To restore on another computer, open the wallet and choose <span class="ui">Restore from backup</span>, pick the file and enter its password.</p>
+      </section>
+
+      <section id="settings">
+        <h2>Settings</h2>
+        <ul>
+          <li><span class="ui">RPC URL for chain 46630</span>: use your own Robinhood Chain testnet RPC instead of the public one.</li>
+          <li><span class="ui">Lock</span>: closes the wallet until you enter the password again.</li>
+          <li><span class="ui">Remove from this device</span>: deletes the keys from this browser. Only do it with a saved backup file whose password you know.</li>
+        </ul>
+      </section>
+
+      <section id="agent">
+        <h2>The terminal agent</h2>
+        <p>Open a terminal in a project folder and type <code>qythera</code>. Ask for what you want: a new page, a fix, a refactor, a test run. The agent reads and searches the files in that folder, edits them, and runs commands, using a model from the provider you pick with your own key.</p>
+        <div class="cmd"><span>Start in a folder</span><code>cd my-project &amp;&amp; qythera</code></div>
+        <div class="cmd"><span>One prompt, then exit</span><code>qythera "add a dark mode toggle to index.html"</code></div>
+        <p>On the first run it lists the providers and how to add a key. Nothing is sent anywhere until you choose a model and type a prompt.</p>
+      </section>
+
+      <section id="agent-models">
+        <h2>Models and keys</h2>
+        <table class="models">
+          <thead><tr><th>Provider</th><th>Key</th><th>Model list</th><th>Without a key</th></tr></thead>
+          <tbody>
+            <tr><td>Anthropic</td><td><code>ANTHROPIC_API_KEY</code></td><td>Live; default <code>claude-opus-5-5</code></td><td>Shared key</td></tr>
+            <tr><td>Google Gemini</td><td><code>GEMINI_API_KEY</code></td><td>Live; default <code>gemini-4-carbon</code></td><td>Needs your key</td></tr>
+            <tr><td>NVIDIA</td><td><code>NVIDIA_API_KEY</code></td><td>Live; default <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code></td><td>Shared key</td></tr>
+            <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>Live; default <code>gpt-6.2-astra</code></td><td>Needs your key</td></tr>
+            <tr><td>OpenRouter</td><td><code>OPENROUTER_API_KEY</code></td><td>Live; you pick one</td><td>Needs your key</td></tr>
+            <tr><td>Ollama</td><td>None</td><td>The models you've pulled; runs on your computer</td><td>Free, local</td></tr>
+            <tr><td>Custom</td><td>Optional</td><td>From your OpenAI-compatible server (LM Studio, llama.cpp, vLLM)</td><td>Your server</td></tr>
+          </tbody>
+        </table>
+        <p>Add a key with <code>/key &lt;provider&gt; &lt;key&gt;</code>, or set the environment variable, which wins over a saved key. Then choose a model with <code>/model &lt;provider&gt;</code> (lists the models live and picks the default) or <code>/model &lt;provider&gt;:&lt;model&gt;</code>.</p>
+        <p>A fallback model, set with <code>/fallback &lt;provider&gt;:&lt;model&gt;</code>, takes over when the main one is overloaded, rate limited or out of credit; the agent tells you when it switches. With your own key you pay your provider directly and requests go straight to it; Qythera adds no fee.</p>
+        <h3>The shared key</h3>
+        <p>Without a key, Anthropic and NVIDIA run on Qythera's shared key, through our server: free, 20 requests per person and 200 for everyone per day, default model only, and output capped at 8,192 tokens per reply. The agent starts on NVIDIA's shared model when you have no key at all; <code>/providers</code> shows which providers are on the shared key. When the day's requests are used up, the agent says so: add your own key with <code>/key</code>, or wait for the next day (UTC). A long conversation can be too big for the shared key; <code>/clear</code> starts a new one.</p>
+        <div class="callout"><p>Models that can't call tools can still chat, but can't read or change files. The agent says so when it happens.</p></div>
+      </section>
+
+      <section id="agent-commands">
+        <h2>Commands</h2>
+        <table>
+          <thead><tr><th>Type</th><th>To</th></tr></thead>
+          <tbody>
+            <tr><td><code>/model</code></td><td>See the model in use; <code>/model &lt;provider&gt;</code> or <code>/model &lt;provider&gt;:&lt;model&gt;</code> to change it</td></tr>
+            <tr><td><code>/providers</code></td><td>List the providers and which have a key; <code>/providers custom &lt;url&gt;</code> sets your own server</td></tr>
+            <tr><td><code>/fallback</code></td><td>Set the fallback model, or <code>/fallback off</code></td></tr>
+            <tr><td><code>/key &lt;provider&gt; &lt;key&gt;</code></td><td>Save a key on this computer</td></tr>
+            <tr><td><code>/auto on</code>, <code>/auto off</code></td><td>Let file changes run without asking, or ask again</td></tr>
+            <tr><td><code>/clear</code></td><td>Start a new conversation</td></tr>
+            <tr><td><code>/help</code>, <code>/exit</code></td><td>List the commands, or quit</td></tr>
+            <tr><td><code>qythera wallet</code></td><td>Open the wallet (from the shell, not inside the agent)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="agent-permissions">
+        <h2>What it may do</h2>
+        <ul>
+          <li><strong>Files:</strong> only inside the folder you started it in. Paths that lead outside, including through links, are refused.</li>
+          <li><strong>Changes:</strong> every write or edit shows a diff and waits for <code>y</code>, <code>n</code>, or <code>a</code> (yes, and stop asking for file changes this session and next). Turn asking back on with <code>/auto off</code>.</li>
+          <li><strong>Commands:</strong> always ask first, even with <code>/auto on</code>. A command you approve runs with your normal user rights, in PowerShell on Windows and <code>sh</code> elsewhere, and stops after 120 seconds.</li>
+          <li><strong>Stopping:</strong> Ctrl+C cancels the current step and keeps the conversation. Ctrl+C at an empty prompt quits.</li>
+          <li><strong>Long output:</strong> files and command output over 30,000 characters are cut, with a note, before they go to the model.</li>
+        </ul>
+        <div class="callout"><p>There's no sandbox beyond these prompts. Read each command before you approve it.</p></div>
+      </section>
+
+      <section id="agent-data">
+        <h2>Where its data lives</h2>
+        <ul>
+          <li><strong>Settings and saved keys:</strong> <code>~/.qythera/config.json</code> (Windows: <code>%LOCALAPPDATA%\Qythera\config.json</code>), readable only by you on macOS and Linux.</li>
+          <li><strong>Conversation logs:</strong> one file per session in the <code>sessions</code> folder next to it. Keys are removed before anything is written.</li>
+          <li><strong>Sent over the network:</strong> your prompts, the conversation so far, and the files and command output the agent reads, to the provider you picked, with your key. Nothing goes to Qythera.</li>
+        </ul>
+      </section>
+
+      <section id="agents">
+        <h2>Pay x402 APIs from an agent</h2>
+        <p><code>payingFetch</code> is a <code>fetch</code> for agents that answers HTTP 402 by paying in USDG. When the agent's own balance is short, it draws only the difference from the vault through its allowance, and the vault enforces the daily limit on-chain.</p>
+        <pre><code>import { createWalletClient, http, publicActions } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
+import { payingFetch } from './payingFetch.mjs';
+
+const wallet = createWalletClient({ account: privateKeyToAccount(AGENT_KEY), chain, transport: http(RPC) }).extend(publicActions);
+const pay = payingFetch({
+  wallet,
+  vault: VAULT,                                        // your vault address
+  asset: '0x7E955252E15c84f5768B83c41a71F9eba181802F', // USDG on testnet
+  network: 'eip155:46630',
+  maxPerPayment: 10_000n,                              // 0.01 USDG (6 decimals)
+  payTo: [PAY_TO],                                     // optional allow-list of receivers
+});
+const res = await pay(API_URL);</code></pre>
+        <p>It refuses offers above <code>maxPerPayment</code> or to receivers outside <code>payTo</code> before any money moves. Those two checks run in the agent; if the agent itself is compromised, the on-chain daily limit is what's left.</p>
+        <p>An end-to-end test runs the whole flow on a local fork of Robinhood Chain testnet, so nothing is sent to the real network: the agent pays twice, the third payment is refused by the daily limit, and an unknown receiver is refused up front.</p>
+      </section>
+
+      <section id="source">
+        <h2>Deploy from source</h2>
+        <p>Deploy the contracts yourself with Foundry and Node instead of the wallet. These steps run in PowerShell from the Qythera source folder, which holds the contracts and the <code>signer</code>. Use a new wallet made only for testnet.</p>
+        <h3>1. Prepare</h3>
+        <pre><code>$forge = "$env:USERPROFILE\.foundry\bin\forge.exe"; $cast = "$env:USERPROFILE\.foundry\bin\cast.exe"
+$rpc = "https://rpc.testnet.chain.robinhood.com/rpc"
+cd signer; npm install; cd ..</code></pre>
+        <h3>2. Import the deployer key</h3>
+        <p>Fund it with at least 0.01 testnet ETH from the faucet. Foundry asks for the private key and a password and keeps them in an encrypted keystore.</p>
+        <pre><code>&amp; $cast wallet import qvault-deployer --interactive</code></pre>
+        <h3>3. Make the ML-DSA-65 owner key</h3>
+        <pre><code>node signer/sign.mjs new | Set-Content owner.seed -Encoding ascii
+$env:OWNER_SEED = (Get-Content owner.seed)
+$env:OWNER_PK = node signer/sign.mjs pk $env:OWNER_SEED</code></pre>
+        <div class="callout"><p>Whoever holds <code>owner.seed</code> controls the vault. A plain file is fine for testnet only.</p></div>
+        <h3>4. Deploy</h3>
+        <pre><code>&amp; $forge script script/DeployQVault.s.sol --rpc-url $rpc --account qvault-deployer --broadcast</code></pre>
+        <p>Note the <code>MLDSAVerifier</code> and <code>QVault</code> addresses it prints. For a second vault, set <code>$env:VERIFIER</code> to the verifier address first so it's reused.</p>
+        <h3>5. Fund the vault and send a signed transfer</h3>
+        <pre><code>$env:VAULT = "&lt;vault address&gt;"
+&amp; $cast send $env:VAULT --value 0.002ether --account qvault-deployer --rpc-url $rpc
+$env:TO = "&lt;receiver&gt;"; $env:VALUE = "1000000000000000"
+&amp; $forge script script/ExecuteQVault.s.sol --rpc-url $rpc --account qvault-deployer --broadcast</code></pre>
+        <p>The deployer only pays gas; the ML-DSA-65 signature from <code>OWNER_SEED</code> is what authorises the transfer. Check the result on the <a href="https://explorer.testnet.chain.robinhood.com" target="_blank" rel="noopener">testnet explorer</a>.</p>
+        <p>On testnet, <code>eth_estimateGas</code> for one signed action can show about 23.8M: the testnet charges L1 data per byte, and the signature is 3.3 KB. Execution itself is about 3.8M.</p>
+      </section>
+
+      <section id="network">
+        <h2>Network details</h2>
+        <p>Qythera runs on Robinhood Chain Testnet and, as an unaudited beta, on mainnet. You pick the network when you create a wallet, and it refuses an RPC for any other chain. During the beta the wallet warns when a vault holds more than 0.05 ETH and allows an agent allowance in ETH only, up to 0.05 ETH a day. The contract itself doesn't enforce the cap.</p>
+        <table class="nets">
+          <thead><tr><th></th><th>Testnet</th><th>Mainnet</th></tr></thead>
+          <tbody>
+            <tr><th>Qythera</th><td>Live now: wallet, vault, key factory, verifier</td><td>Beta, unaudited: at most 0.05 ETH per vault. No shared verifier yet, so creating a vault also deploys your own key factory and verifier. $QYTH is planned here.</td></tr>
+            <tr><th>Chain ID</th><td>46630</td><td>4663</td></tr>
+            <tr><th>RPC</th><td><code>https://rpc.testnet.chain.robinhood.com/rpc</code></td><td><code>https://rpc.mainnet.chain.robinhood.com</code></td></tr>
+            <tr><th>Explorer</th><td><a href="https://explorer.testnet.chain.robinhood.com" target="_blank" rel="noopener">explorer.testnet.chain.robinhood.com</a></td><td><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">robinhoodchain.blockscout.com</a></td></tr>
+            <tr><th>ETH for gas</th><td>Free from the <a href="https://faucet.testnet.chain.robinhood.com" target="_blank" rel="noopener">faucet</a></td><td>Real ETH</td></tr>
+            <tr><th>USDG used by the wallet</th><td><code>0x7E955252E15c84f5768B83c41a71F9eba181802F</code></td><td>Not used yet</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Your data and privacy</h2>
+        <p>Qythera has no accounts and no server that holds your keys. Everything the wallet knows stays in the browser you use it in.</p>
+        <ul>
+          <li><strong>On this device:</strong> your owner key and gas key, encrypted with your password (scrypt, then AES-256-GCM), plus your vault address and recent activity. They live in this browser's storage for the page you opened the wallet from, so a wallet opened from another folder, or from the website, has its own separate storage.</li>
+          <li><strong>Sent over the network:</strong> only reads and transactions, to the RPC set under <span class="ui">Settings</span>. Transactions are public on Robinhood Chain like any other.</li>
+          <li><strong>In a backup file:</strong> the same encrypted keys and your vault address. Anyone with the file still needs the password.</li>
+          <li><strong>The website:</strong> no sign-up and no analytics. Its pages load fonts from Google Fonts, and the cost calculator on the home page asks Robinhood Chain's public mainnet RPC for the gas price. The wallet file loads nothing from anywhere except the RPC.</li>
+          <li><strong>The terminal agent:</strong> sends your prompts and the files it reads to the model provider you choose, with your key. See <a href="#agent-data">where its data lives</a>.</li>
+          <li><strong>Deleting it:</strong> <span class="ui">Remove from this device</span> under <span class="ui">Backup and settings</span> erases the keys from this browser. Keep a backup first: without it the vault can't be reached again.</li>
+        </ul>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <p>What the wallet's messages mean and what to do about them.</p>
+        <table class="errs">
+          <thead><tr><th>It says</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Wrong password for this wallet.</td><td>Check the password; nobody can reset it. If you've forgotten it, the keys can't be decrypted.</td></tr>
+            <tr><td>The gas account is empty, or has too little ETH to pay the fee.</td><td>Send testnet ETH from the faucet to the <span class="ui">Gas account</span> address, then try again.</td></tr>
+            <tr><td>Network unreachable, or the RPC is on the wrong chain.</td><td>Check your connection. Under <span class="ui">Network RPC</span>, make sure the URL is for chain 46630, or save the public one again.</td></tr>
+            <tr><td>There is no vault at this address on this network.</td><td>The RPC points at another network or a local fork. Save the public RPC again.</td></tr>
+            <tr><td>The signed action expired before it was mined.</td><td>The network took longer than 30 minutes. Send it again; the expired signature can't be used.</td></tr>
+            <tr><td>The vault rejected the signature.</td><td>This wallet holds a key the vault no longer answers to, usually a backup from before a key rotation. Restore the newest backup.</td></tr>
+            <tr><td>This vault belongs to a different key.</td><td>The vault saved in this wallet answers to another key, for example after restoring a backup from before a key rotation. Restore the newest backup.</td></tr>
+            <tr><td>That is over the agent's daily limit.</td><td>The agent has spent its allowance for today (UTC). Raise the limit, or wait for the next day.</td></tr>
+            <tr><td>The vault ran the action, but the receiving contract rejected it.</td><td>The receiving contract refused the call, so nothing moved. Check the address and the amount.</td></tr>
+            <tr><td>This file is not a Qythera backup.</td><td>Pick the <code>.json</code> file the wallet saved with <span class="ui">Download backup</span>.</td></tr>
+            <tr><td>A key rotation was left unfinished, and the network can't be reached to check it.</td><td>Reconnect and unlock again. The wallet keeps both keys until it can ask the vault which one it answers to.</td></tr>
+          </tbody>
+        </table>
+        <h3>Installing</h3>
+        <ul>
+          <li><strong>"Key for … was refused."</strong> The provider rejected the key. Set it again with <code>/key &lt;provider&gt; &lt;key&gt;</code>, or check the environment variable, which wins over a saved key.</li>
+          <li><strong>"Ollama isn't running at http://localhost:11434."</strong> Start it with <code>ollama serve</code>, then <code>/model ollama</code> again.</li>
+          <li><strong><code>qythera</code>: command not found.</strong> Open a new terminal so it picks up the PATH change, or run it by its full path, shown at the end of the install.</li>
+          <li><strong>"The download doesn't match its checksum. Nothing was installed."</strong> The file was cut short or changed on the way. Run the command again.</li>
+          <li><strong>Chromium on Ubuntu can't open the file.</strong> The Snap version of Chromium can't read hidden folders. Keep the wallet in a normal folder in your home directory; the installer uses <code>~/Qythera</code> for that reason.</li>
+          <li><strong>Windows says the script can't run.</strong> Use the <code>irm … | iex</code> command as shown; it runs in memory and needs no change to the execution policy.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a><p>A post-quantum vault on Robinhood Chain: live on testnet, and in an unaudited mainnet beta capped at 0.05 ETH.</p></div>
+    <div><b>Product</b><ul>
+      <li><a href="/wallet">Open the wallet</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#costs">Costs</a></li>
+    </ul></div>
+    <div><b>Learn</b><ul>
+      <li><a href="/docs">Guide</a></li>
+      <li><a href="/try">Playground</a></li>
+      <li><a href="/benchmark">Benchmark</a></li>
+      <li><a href="/tokenomics">Tokenomics</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul></div>
+    <div><b>Developers</b><ul><li><a href="/docs#agents">Agent payments</a></li><li><a href="/docs#source">Deploy from source</a></li><li><a href="/docs#network">Network details</a></li><li><a href="/docs#troubleshooting">Troubleshooting</a></li></ul></div>
+    <div><b>Legal</b><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refunds">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Qythera · beta</span><span>MIT licensed · unaudited</span></div>
+</footer>
+
+<script>
+// Search: keeps the sections whose text has every word typed, in the list and on the page.
+{
+  const find = document.getElementById('find'), none = document.getElementById('find-none');
+  const links = [...document.querySelectorAll('.toc a')];
+  const text = new Map(links.map(a => [a, document.querySelector(a.getAttribute('href')).textContent.toLowerCase()]));
+  find.addEventListener('input', () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => text.get(a).includes(w));
+      a.hidden = !hit; shown += hit;
+      document.querySelector(a.getAttribute('href')).classList.toggle('miss', !hit);
+    }
+    // A group stays only while one of its links does, and opens so the matches show.
+    for (const d of document.querySelectorAll('.toc details')) {
+      d.hidden = [...d.querySelectorAll('a')].every(a => a.hidden);
+      if (words.length) d.open = true;
+    }
+    none.hidden = shown > 0;
+    none.textContent = `No section mentions "${find.value.trim()}".`;
+  });
+}
+
+// Each section ends with a link to the next one, in the order of the list on the left.
+{
+  const links = [...document.querySelectorAll('.toc a')];
+  links.slice(0, -1).forEach((a, i) => {
+    const next = document.createElement('a');
+    next.className = 'next';
+    next.href = links[i + 1].getAttribute('href');
+    next.innerHTML = 'Next: <b></b>';
+    next.lastChild.textContent = links[i + 1].textContent;
+    document.querySelector(a.getAttribute('href')).append(next);
+  });
+}
+
+// Install commands point at the server this page came from.
+for (const b of document.querySelectorAll('[data-copy]')) {
+  const code = document.getElementById(b.dataset.copy);
+  code.textContent = code.textContent.replace(' /install', ` ${location.origin}/install`);
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(code.textContent);
+    b.textContent = 'Copied';
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  });
+}
+</script>
+<script>/* copy the contract address */document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b||!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.innerHTML;b.textContent="Copied";setTimeout(()=>{b.innerHTML=t},1400)})})</script>
+</body>
+</html>

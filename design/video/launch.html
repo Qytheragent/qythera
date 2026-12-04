@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8">
+<!-- Qythera launch video, 24 s. Rendered frame by frame by render.py; ?ca=0x... puts the contract address on the end card. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#1B1713;color:#FBF6EE;font-family:"Instrument Sans",system-ui,sans-serif}
+.sky{position:absolute;inset:0;top:46%;background:url(sky.svg) center 70%/cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);opacity:.85;animation:drift 24s linear both}
+@keyframes drift{from{transform:scale(1.12) translateY(2%)}to{transform:scale(1) translateY(0)}}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2vmin;text-align:center;padding:0 8vmin 22vmin;text-shadow:0 .2vmin 2vmin rgba(14,12,10,.75);opacity:0}
+h1{font-weight:500;font-size:8.2vmin;line-height:1.02;letter-spacing:-.035em;max-width:16ch;text-wrap:balance}
+p{font-size:3.3vmin;line-height:1.35;color:#EDE4D6;max-width:40ch;text-wrap:balance}
+.tag{font:500 2.2vmin "IBM Plex Mono",monospace;color:#F08A5D;letter-spacing:.02em}
+/* each scene: fade up in, hold, fade out */
+.s1{animation:show 3.6s 0s both}.s2{animation:show 4.6s 3.6s both}.s3{animation:show 4.2s 8.2s both}
+.s4{animation:show 4.2s 12.4s both}.s5{animation:show 3.4s 16.6s both}.s6{animation:last 4s 20s both}
+@keyframes show{0%{opacity:0;transform:translateY(2vmin)}12%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-1.5vmin)}}
+@keyframes last{0%{opacity:0;transform:translateY(2vmin)}15%,100%{opacity:1;transform:none}}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.7vmin;background:#E4663A;transform-origin:left;animation:line .5s 1.6s ease-out both}
+@keyframes line{from{transform:scaleX(0)}}
+.lattice{display:grid;grid-template-columns:repeat(32,1.3vmin);gap:.35vmin}
+.lattice i{width:1.3vmin;height:1.3vmin;border-radius:.2vmin;background:rgba(251,246,238,.1);animation:on .2s both}
+.lattice i.e{animation-name:onE}
+@keyframes on{to{background:#FBF6EE}}@keyframes onE{to{background:#E4663A}}
+.stats{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
+.stat{min-width:28vmin;padding:2.6vmin 3vmin;border:1px solid rgba(251,246,238,.18);border-radius:1.4vmin;background:rgba(27,23,19,.55);backdrop-filter:blur(6px)}
+.stat b{display:block;font-weight:500;font-size:5.6vmin;letter-spacing:-.03em}
+.stat span{font-size:2.3vmin;color:#CFC5B6}
+.s3 .stat{animation:pop .5s both}.s3 .stat:nth-child(1){animation-delay:8.5s}.s3 .stat:nth-child(2){animation-delay:8.8s}.s3 .stat:nth-child(3){animation-delay:9.1s}
+@keyframes pop{from{opacity:0;transform:translateY(2vmin)}}
+.term{font:2.3vmin/1.55 "IBM Plex Mono",monospace;text-align:left;background:rgba(14,12,10,.82);border:1px solid rgba(251,246,238,.14);border-radius:1.2vmin;padding:2.2vmin 2.8vmin;min-width:62vmin}
+.term div{animation:pop .3s both}.term .k{color:#F08A5D}.term .m{color:#A99F92}
+.ca{display:flex;align-items:center;gap:2vmin;padding:2vmin 3vmin;border:1px solid rgba(240,138,93,.6);border-radius:1.4vmin;background:rgba(14,12,10,.8)}
+.ca span{font:500 2.2vmin "IBM Plex Mono",monospace;color:#F08A5D}
+.ca b{font:500 3vmin "IBM Plex Mono",monospace;letter-spacing:-.01em;word-break:break-all}
+.ca.wait b{font:500 2.8vmin "Instrument Sans",sans-serif}
+.url{font-size:4vmin;font-weight:600;letter-spacing:-.02em}
+.small{font-size:2.3vmin;color:#EDE4D6;background:rgba(14,12,10,.6);padding:.8vmin 1.8vmin;border-radius:.8vmin}
+.lock{height:9vmin}
+</style>
+<div class="sky"></div>
+
+<section class="scene s1">
+  <span class="tag">THE PROBLEM</span>
+  <h1>Almost every wallet signs with <span class="strike">ECDSA</span>.</h1>
+  <p>A large enough quantum computer breaks it. Keys you sign with today stay on chain for good.</p>
+</section>
+
+<section class="scene s2">
+  <span class="tag">QYTHERA</span>
+  <h1>A vault that signs with ML-DSA-65.</h1>
+  <div class="lattice" id="lat"></div>
+  <p>NIST's post-quantum signature (FIPS 204), checked by the contract itself on Robinhood Chain.</p>
+</section>
+
+<section class="scene s3">
+  <span class="tag">MEASURED, NOT PROMISED</span>
+  <div class="stats">
+    <div class="stat"><b>3,309 B</b><span>signature, verified on chain</span></div>
+    <div class="stat"><b>≈ $0.12</b><span>per transfer, 3.78M gas</span></div>
+    <div class="stat"><b>Same</b><span>address when you rotate keys</span></div>
+  </div>
+</section>
+
+<section class="scene s4">
+  <span class="tag">THE AI PART</span>
+  <h1>Your AI agent gets an allowance. Nothing more.</h1>
+  <div class="term">
+    <div style="animation-delay:13.1s"><span class="k">›</span> qythera</div>
+    <div style="animation-delay:13.6s" class="m">  Claude, Gemini, NVIDIA, OpenAI, OpenRouter, Ollama</div>
+    <div style="animation-delay:14.1s" class="m">  every command asks first · every edit shows a diff</div>
+    <div style="animation-delay:14.6s"><span class="k">  allowance</span> one asset · daily cap · end date · revocable</div>
+  </div>
+</section>
+
+<section class="scene s5">
+  <span class="tag">$QYTH</span>
+  <h1>Use it. Buy it back. Burn it.</h1>
+  <p>1,000,000,000 supply. No mint function after launch. Usage funds the buyback.</p>
+</section>
+
+<section class="scene s6">
+  <img class="lock" src="lockup.svg" alt="Qythera">
+  <div class="ca" id="ca"><span>CA</span><b id="cav"></b></div>
+  <div class="url">qythera.xyz</div>
+  <p class="small">MIT licensed · unaudited, mainnet beta capped at 0.05 ETH · not investment advice</p>
+</section>
+
+<script>
+const ca = new URLSearchParams(location.search).get('ca') || '';
+if (/^0x[0-9a-fA-F]{40}$/.test(ca)) cav.textContent = ca;
+else { document.getElementById('ca').classList.add('wait'); cav.textContent = 'At launch, only on qythera.xyz/tokenomics'; }
+// lattice: cells light up across scene 2 like a signature being written
+let html = ''; for (let i = 0; i < 160; i++) html += `<i class="${i % 7 === 3 ? 'e' : ''}" style="animation-delay:${(4.2 + i * 0.016 + (i * 37 % 11) * 0.03).toFixed(3)}s"></i>`;
+lat.innerHTML = html;
+// render.py drives time: every animation paused and set to t seconds
+window.seek = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+</script>

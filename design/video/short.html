@@ -1,0 +1,142 @@
+<!doctype html><meta charset="utf-8">
+<!-- Qythera short, 24 s, made for vertical (1080x1920) and fine in 16:9. Each scene has its own background and wipes in over the last.
+     render.py --page short.html drives the time; ?ca=0x... fills the end card. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../posts/src/signature.js"></script>
+<style>
+:root{--ink:#1B1713;--paper:#F6F2EA;--card:#FBF9F4;--ember:#D9542A;--ember2:#A93D19;--rule:#E2DACC;--muted:#6F675D}
+*{margin:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin;text-align:center;padding:0 8vmin;overflow:hidden;
+  clip-path:inset(100% 0 0 0);animation:wipe .45s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.up{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(5vmin)}}
+h1{font-weight:600;font-size:12vmin;line-height:.95;letter-spacing:-.045em;max-width:12ch}
+p{font-size:4.4vmin;line-height:1.3;max-width:22ch}
+.tag{font:600 3vmin "IBM Plex Mono",monospace;letter-spacing:.03em}
+.mark{position:absolute;bottom:6vmin;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:1.6vmin;font:600 3.6vmin "Instrument Sans";opacity:.9}
+.mark img{width:5vmin;height:5vmin}
+
+/* 1 ink + grid: ECDSA struck out */
+.s1{animation-delay:0s;background:var(--ink);color:var(--paper);background-image:linear-gradient(rgba(246,242,234,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,234,.06) 1px,transparent 1px);background-size:6vmin 6vmin}
+.s1 .word{font:700 22vmin/1 "Instrument Sans";letter-spacing:-.05em;position:relative}
+.s1 .word::after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:2.4vmin;background:var(--ember);transform:rotate(-5deg) scaleX(0);transform-origin:left;animation:strike .45s .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes strike{to{transform:rotate(-5deg) scaleX(1)}}
+.s1 p{color:#D8CEBF}
+
+/* 2 paper + the real signature scrolling */
+.s2{animation-delay:3.2s;background:var(--paper);color:var(--ink)}
+.s2 .hex{position:absolute;left:-2vmin;right:-2vmin;top:0;font:500 2.2vmin/2.9vmin "IBM Plex Mono";color:rgba(27,23,19,.17);word-break:break-all;text-align:left;animation:scroll 4.5s 3.2s linear both}
+.s2 .hex i{font-style:normal;color:rgba(217,84,42,.6)}
+@keyframes scroll{to{transform:translateY(-30%)}}
+.s2 .box{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:3vmin;padding:6vmin 6vmin;box-shadow:0 4vmin 9vmin -4vmin rgba(60,30,10,.45)}
+.s2 h1{font-size:9.5vmin;max-width:11ch;margin:0 auto}
+.s2 .box p{margin:3vmin auto 0;color:var(--muted)}
+.s2 .tag{color:var(--ember)}
+
+/* 3 ember: the price */
+.s3{animation-delay:7s;background:radial-gradient(130% 100% at 50% 0%,#E9733F,var(--ember) 45%,var(--ember2));color:#FFF6EE}
+.s3 .num{font:700 30vmin/0.9 "Instrument Sans";letter-spacing:-.06em}
+.s3 p{color:#FFE3D4}
+
+/* 4 terminal */
+.s4{animation-delay:10.4s;background:#0E0C0A;color:#E9E1D6}
+.s4 h1{font-size:10vmin;color:#FFF6EE}
+.s4 .term{width:100%;max-width:120vmin;text-align:left;background:#171412;border:1px solid #2A2420;border-radius:2.4vmin;padding:4.4vmin 4.4vmin;font:400 3.5vmin/1.65 "IBM Plex Mono"}
+.s4 .term div{white-space:pre-wrap}
+.k{color:#F08A5D}.g{color:#8FD18A}.d{color:#8F857A}.y{color:#F3C969}
+
+/* 5 paper: the allowance, top to bottom */
+.s5{animation-delay:14.6s;background:var(--card);color:var(--ink);gap:2.6vmin}
+.s5 h1{font-size:9.6vmin;margin-bottom:2vmin}
+.s5 .node{width:min(80vmin,100%);border-radius:2.4vmin;padding:3.2vmin 4vmin;text-align:left;border:1px solid var(--rule);background:var(--paper)}
+.s5 .node b{display:block;font:600 2.6vmin "IBM Plex Mono";color:var(--ember);letter-spacing:.03em}
+.s5 .node span{display:block;margin-top:1vmin;font-size:4.2vmin;font-weight:600;letter-spacing:-.02em}
+.s5 .node.k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.s5 .node.a{border:.5vmin dashed var(--ember)}
+.s5 .ar{width:.6vmin;height:4vmin;background:var(--ink)}
+/* landscape: the three boxes side by side, so the stack fits the height */
+@media (min-aspect-ratio:1/1){.s5{flex-flow:row wrap;align-content:center;justify-content:center}.s5 h1{flex-basis:100%;max-width:none}.s5 .node{width:46vmin;min-height:22vmin}.s5 .ar{width:4vmin;height:.6vmin}}
+
+/* 6 white: token */
+.s6{animation-delay:18s;background:#FFFDF9;color:var(--ink)}
+.s6 .t{font:700 17vmin/1 "Instrument Sans";letter-spacing:-.05em;color:var(--ember)}
+.s6 h1{font-size:9vmin}
+.s6 .tag{color:var(--muted)}
+
+/* 7 ink: tile, CA, url */
+.s7{animation-delay:20.6s;background:var(--ink);color:var(--paper);background-image:radial-gradient(70% 50% at 50% 100%,rgba(217,84,42,.4),transparent 70%)}
+.s7 .tile{width:30vmin;height:30vmin}
+.s7 .ca{display:flex;flex-direction:column;gap:1.2vmin;align-items:center;padding:3vmin 4vmin;border:1px solid rgba(240,138,93,.6);border-radius:2vmin;background:rgba(14,12,10,.7);max-width:100%}
+.s7 .ca span{font:600 2.6vmin "IBM Plex Mono";color:#F08A5D}
+.s7 .ca b{font:600 3.4vmin "IBM Plex Mono";word-break:break-all}
+.s7 .ca.wait b{font:600 3.8vmin "Instrument Sans"}
+.s7 .url{font:600 7vmin "Instrument Sans";letter-spacing:-.03em}
+.s7 small{font-size:3.1vmin;color:#BFB4A5;max-width:60ch}
+</style>
+
+<section class="sc s1">
+  <div class="word up" style="animation-delay:.15s">ECDSA</div>
+  <p class="up" style="animation-delay:1.3s">The signature in almost every wallet. A big enough quantum computer breaks it.</p>
+</section>
+
+<section class="sc s2">
+  <div class="hex" id="hex"></div>
+  <div class="box up" style="animation-delay:3.55s">
+    <span class="tag">ML-DSA-65 · 3,309 BYTES</span>
+    <h1 style="margin-top:2vmin">This is one post-quantum signature.</h1>
+    <p>Real, made for this video. Qythera's vault checks it on chain.</p>
+  </div>
+</section>
+
+<section class="sc s3">
+  <span class="tag up" style="animation-delay:7.35s">TO CHECK IT ON CHAIN</span>
+  <div class="num up" style="animation-delay:7.5s">$0.12</div>
+  <p class="up" style="animation-delay:8.1s">3.78M gas on Robinhood Chain, measured, at mainnet rates.</p>
+</section>
+
+<section class="sc s4">
+  <h1 class="up" style="animation-delay:10.7s">An AI agent that asks first.</h1>
+  <div class="term">
+    <div class="up" style="animation-delay:11.2s"><span class="d">›</span> qythera "Create primes.py and run it"</div>
+    <div class="up" style="animation-delay:11.8s"><span class="k">● write_file</span> primes.py</div>
+    <div class="up g" style="animation-delay:12.1s">+def is_prime(n): …</div>
+    <div class="up" style="animation-delay:12.5s"><span class="y">Apply this change? [y]es / [n]o</span> y</div>
+    <div class="up" style="animation-delay:12.9s"><span class="k">● run_command</span> python primes.py</div>
+    <div class="up" style="animation-delay:13.3s"><span class="y">Run this command? [y]es / [n]o</span> y</div>
+    <div class="up" style="animation-delay:13.7s">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</div>
+  </div>
+</section>
+
+<section class="sc s5">
+  <h1 class="up" style="animation-delay:14.9s">It gets an allowance. Not your keys.</h1>
+  <div class="node k up" style="animation-delay:15.4s"><b>OWNER KEY</b><span>ML-DSA-65 · only you</span></div>
+  <div class="ar up" style="animation-delay:15.7s"></div>
+  <div class="node up" style="animation-delay:15.9s"><b>YOUR VAULT</b><span>Checks every signature itself</span></div>
+  <div class="ar up" style="animation-delay:16.2s"></div>
+  <div class="node a up" style="animation-delay:16.4s"><b>AGENT KEY</b><span>One asset · daily cap · end date</span></div>
+</section>
+
+<section class="sc s6">
+  <span class="tag up" style="animation-delay:18.3s">1,000,000,000 SUPPLY · NO MINT AFTER LAUNCH</span>
+  <div class="t up" style="animation-delay:18.4s">$QYTH</div>
+  <h1 class="up" style="animation-delay:18.8s">Use it. Buy it back. Burn it.</h1>
+</section>
+
+<section class="sc s7">
+  <img class="tile up" src="../posts/src/tile.svg" alt="" style="animation-delay:20.9s">
+  <div class="ca up" id="ca" style="animation-delay:21.3s"><span>CA</span><b id="cav"></b></div>
+  <div class="url up" style="animation-delay:21.6s">qythera.xyz</div>
+  <small class="up" style="animation-delay:21.9s">Open source, MIT · unaudited, mainnet beta capped at 0.05 ETH · not investment advice</small>
+</section>
+
+<script>
+const sig = window.SIG.signature; let h = '';
+for (let r = 0; r < 3; r++) for (let i = 0; i < sig.length; i += 2) h += i % 18 === 0 ? `<i>${sig.slice(i, i + 2)}</i>` : sig.slice(i, i + 2);
+hex.innerHTML = h;
+const ca = new URLSearchParams(location.search).get('ca') || '';
+if (/^0x[0-9a-fA-F]{40}$/.test(ca)) cav.textContent = ca;
+else { document.getElementById('ca').classList.add('wait'); cav.textContent = 'At launch, only on qythera.xyz/tokenomics'; }
+window.seek = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+</script>

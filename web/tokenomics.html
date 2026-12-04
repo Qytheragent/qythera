@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenomics — Qythera</title>
+<meta name="description" content="The proposed design for $QYTH: usage buys it back, spending burns it, staking pays in credit. One billion, never more. Not launched.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qythera">
+<meta property="og:title" content="Tokenomics — Qythera">
+<meta property="og:description" content="The proposed design for $QYTH: usage buys it back, spending burns it, staking pays in credit. One billion, never more. Not launched.">
+<meta property="og:url" content="__BASE__/tokenomics">
+<meta property="og:image" content="__BASE__/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qythera: Sign with a key quantum computers can't forge, over a desert sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@qytheragent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}.skip:focus{top:12px}
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC; --ember:#D9542A;
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --wrap:1200px;
+}
+/* Big screens: use the width instead of a fixed 1200px column. */
+@media (min-width:1360px){:root{--wrap:min(1600px,86vw)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;border:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.mark{width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-21 -21 142 142%22%3E%3Cdefs%3E%3ClinearGradient id=%22q00%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q01%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q10%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q11%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q20%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q21%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q30%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q31%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22qf%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBF6EE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E6DCCB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22-21%22 y=%22-21%22 width=%22142%22 height=%22142%22 rx=%2232%22 fill=%22%231B1713%22/%3E%3Cg shape-rendering=%22geometricPrecision%22%3E%3Cpath d=%22M20 20L40 20L60 0L40 0Z%22 fill=%22url(%23q00)%22/%3E%3Cpath d=%22M40 20L40 40L60 20L60 0Z%22 fill=%22url(%23q01)%22/%3E%3Cpath d=%22M60 40L80 40L100 60L80 60Z%22 fill=%22url(%23q10)%22/%3E%3Cpath d=%22M80 20L80 40L100 60L100 40Z%22 fill=%22url(%23q11)%22/%3E%3Cpath d=%22M60 80L80 80L60 100L40 100Z%22 fill=%22url(%23q20)%22/%3E%3Cpath d=%22M60 60L60 80L40 100L40 80Z%22 fill=%22url(%23q21)%22/%3E%3Cpath d=%22M20 60L40 60L20 40L0 40Z%22 fill=%22url(%23q30)%22/%3E%3Cpath d=%22M20 60L20 80L0 60L0 40Z%22 fill=%22url(%23q31)%22/%3E%3Crect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Cpath d=%22M20.4 39.6V20.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 39.6V20.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 79.6V60.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M20.4 79.6V60.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+.links{display:flex;gap:2px;margin:0 auto;font-size:14px}
+.links a{padding:8px 12px;color:var(--muted);text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a.tok{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:6px 13px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);white-space:nowrap}.links a.tok::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}.links a.tok:hover{border-color:var(--ink)}.links a,.menu>button{white-space:nowrap}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:6px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--card);border-color:var(--rule)}.btn.light:hover{border-color:var(--ink)}
+
+.top{padding:64px 24px 40px;border-bottom:1px solid var(--rule)}
+.top h1{font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-.035em}
+.top p{margin-top:14px;color:var(--muted);max-width:56ch}
+
+.doc{display:grid;grid-template-columns:240px 1fr}
+.toc{border-right:1px solid var(--rule);padding:28px 16px}
+.toc nav{position:sticky;top:84px;display:grid;gap:2px;font-size:14px}
+.toc details+details{margin-top:10px}
+.toc summary{font-weight:500;font-size:13px;color:var(--muted);padding:4px 8px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;border-radius:6px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:4px 4px 0 0}
+.toc details:not([open]) summary::after{transform:rotate(-45deg);margin-top:6px}
+.toc summary:hover{color:var(--ink)}
+.toc .grp{display:grid;gap:2px;margin-top:2px}
+.toc a{padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);background:var(--card)}
+.toc input{font:14px var(--sans);padding:7px 10px;margin-bottom:10px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.toc input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.toc .none{font-size:13px;color:var(--muted);padding:0 8px}
+.toc [hidden]{display:none}
+article section.miss{display:none}
+
+article{padding:8px 0 48px;min-width:0}
+article section{padding:36px 40px 8px;scroll-margin-top:60px}
+article section+section{border-top:1px solid var(--rule)}
+h2{font-weight:500;font-size:28px;letter-spacing:-.025em;line-height:1.15}
+h3{font-weight:500;font-size:18px;margin:26px 0 6px}
+article p,article li{max-width:68ch}
+article p{margin-top:12px}
+article ol,article ul{margin-top:12px;padding-left:22px}
+article li{margin-top:8px}
+article li::marker{color:var(--muted)}
+.ui{font-weight:500}
+ol.steps{list-style:none;padding:0;display:grid;gap:8px;counter-reset:step;max-width:640px}
+ol.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;padding:12px 14px;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:6px;max-width:none}
+ol.steps li::before{content:counter(step);grid-row:span 2;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font:500 13px var(--mono);color:var(--muted)}
+ol.steps a{text-decoration:none}ol.steps a:hover b{text-decoration:underline}
+ol.steps b{font-weight:500}ol.steps span{color:var(--muted);font-size:14px}
+a.next{display:inline-flex;gap:6px;margin:22px 0 4px;font-size:14px;color:var(--muted);text-decoration:none}
+a.next b{font-weight:500;color:var(--ink)}a.next:hover b{text-decoration:underline}
+code{font:14px var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:1px 5px}
+pre{margin-top:14px;font:13px/1.6 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;max-width:100%}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.cmd{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;margin-top:12px;max-width:760px}
+.cmd span{color:var(--muted);font-size:13px}
+.cmd code{padding:8px 10px;border-radius:6px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.callout{margin-top:16px;padding:14px 16px;border-left:2px solid var(--ember);background:var(--card);max-width:68ch;font-size:15px}
+.callout p{margin:0}
+table{margin-top:14px;border-collapse:collapse;font-size:15px;width:100%;max-width:680px}
+table.errs{max-width:820px}table.nets{max-width:900px;table-layout:fixed}.nets th:first-child{width:120px}.nets code{word-break:break-all;white-space:normal}.nets td{overflow-wrap:anywhere}
+@media (max-width:900px){.nets th:first-child{width:84px}td a{overflow-wrap:anywhere}td code{word-break:break-all;white-space:normal}}.errs td:first-child{width:42%;font-weight:500}
+td{vertical-align:top}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding:40px 24px 32px;border-top:1px solid var(--rule);font-size:14px}
+.foot p{margin-top:8px;color:var(--muted);max-width:30ch}
+.foot b{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr;padding:32px 20px}.foot>div:first-child{grid-column:1/-1}.legal{flex-direction:column;gap:2px;padding:16px 20px}}
+
+@media (max-width:900px){
+  .links{display:none}.nav .wrap{justify-content:space-between}
+  .top{padding:44px 20px 28px}
+  .doc{grid-template-columns:1fr}
+  .toc{border-right:0;border-bottom:1px solid var(--rule);padding:20px}
+  .toc nav{position:static}
+  .toc nav{grid-template-columns:1fr}.toc .grp{grid-template-columns:1fr 1fr}
+  article section{padding:28px 20px 4px}
+  .cmd{grid-template-columns:1fr auto}.cmd span{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Tokenomics: one centred column. */
+.page{padding:0 24px}
+.page section{max-width:1080px;margin:0 auto}
+.hero{text-align:center;padding:72px 0 56px}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border:1px solid var(--ember);border-radius:999px;background:var(--card);font-size:14px}
+.pill b{color:var(--ember);font-weight:600}
+.hero h1{margin-top:28px;font-weight:500;font-size:clamp(48px,7.4vw,104px);line-height:.96;letter-spacing:-.045em}
+.lede{margin:26px auto 0;max-width:58ch;color:var(--muted);font-size:18px}
+.ca{display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;align-items:baseline;margin-top:30px;padding:14px 20px;border:1px solid var(--rule);border-radius:10px;background:var(--card);text-align:left}
+.ca span{font:500 12px var(--mono);color:var(--muted)}.ca b{font:500 15px var(--mono)}
+.cabar{border-bottom:1px solid var(--rule);background:var(--card)}
+.cabar .in{max-width:var(--wrap);margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.cabar .lbl{font:500 12px var(--mono);color:var(--ink)}.cabar code{font:13px var(--mono);color:var(--ink)}
+.cabar button,.cabar a{font:500 13px var(--sans);color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.cabar button:hover,.cabar a:hover{border-color:var(--ink)}
+.addr,.addr code{word-break:break-all}
+.ca em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--muted);max-width:52ch}
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:72px}
+.mech article{padding:26px 24px 24px;border:1px solid var(--rule);border-radius:12px;background:var(--card);text-align:center}
+.mech .tag{font:500 12px var(--mono);color:var(--muted)}
+.mech strong{display:block;margin:14px 0 6px;font-weight:500;font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--ember);font-variant-numeric:tabular-nums}
+.mech h2{font-size:20px;letter-spacing:-.015em}
+.mech p{margin-top:10px;font-size:15px;color:var(--muted)}
+.block{padding:64px 0;border-top:1px solid var(--rule);text-align:center}
+.title{font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.04em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.stats div{display:grid;gap:4px;padding:22px 16px}.stats div+div{border-left:1px solid var(--rule)}
+.stats strong{font-weight:500;font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+.path{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.path li{counter-increment:s;display:grid;gap:6px;align-content:start;justify-items:center;padding:20px 16px}
+.path li::before{content:"0" counter(s);font:500 13px var(--mono);color:var(--ember)}
+.path b{font-weight:500;font-size:18px}.path p{font-size:14px;color:var(--muted)}
+.path span{margin-top:4px;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;font-size:12px;color:var(--muted)}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.tbl{margin-top:36px;overflow-x:auto}
+.tbl table{width:100%;max-width:none;margin:0;border-collapse:collapse;font-size:15px;text-align:left}
+.tbl th,.tbl td{padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-weight:500;font-size:13px;color:var(--muted)}
+.tbl td:first-child{font-weight:500;white-space:nowrap}
+.tbl td.num{color:var(--ember);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.tbl table,.tbl tbody{display:block}.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 2px;border-bottom:1px solid var(--rule)}.tbl td{padding:0;border:0}.tbl td:nth-child(n+3){grid-column:1/-1;color:var(--muted);font-size:14px}.tbl td:nth-child(3)::before{content:"From: "}.tbl td:nth-child(4)::before{content:"To: "}}
+.launch{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.launch div{padding:20px 16px}.launch div+div{border-left:1px solid var(--rule)}
+.launch dt{font:500 12px var(--mono);color:var(--muted)}.launch dd{margin-top:6px;font-size:15px}
+.center{margin:18px auto 0;max-width:60ch;color:var(--muted)}
+.empty{display:inline-block;margin-top:28px;padding:16px 24px;border:1px dashed var(--rule);border-radius:10px;color:var(--muted);font-size:15px}
+.know{list-style:none;padding:0;margin:32px auto 0;max-width:720px;display:grid;gap:10px;text-align:left}
+.know li{padding:14px 18px;border:1px solid var(--rule);border-radius:10px;background:var(--card);font-size:15px}
+.last{padding-bottom:88px}
+@media (max-width:900px){
+  .hero{padding:48px 0 40px}
+  .mech,.path{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .launch{grid-template-columns:1fr}.launch div+div{border-left:0;border-top:1px solid var(--rule)}
+  .block{padding:48px 0}
+  .page{padding:0 16px}
+}
+</style>
+<style>/* QYTH contract address, filled in by the server once it is published in /admin */
+html:not(.has-ca) .ca-on,.has-ca .ca-off{display:none!important}
+.cachip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);font:500 13px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}.cachip code{font:12px var(--mono);color:var(--muted);border:0;background:none;padding:0}.cachip:hover{border-color:var(--ink)}
+.soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}.soc svg{width:16px;height:16px}.soc:hover{border-color:var(--ink)}@media (max-width:560px){.soc{display:none}}
+@media (max-width:1100px){.cachip{display:none!important}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a>
+    <nav class="links" aria-label="Main">
+      <a href="/try">Try it</a><a href="/docs">Guide</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a class="tok" href="/tokenomics" aria-current="page">Tokenomics</a>
+    </nav>
+    <div class="acts">
+      <button class="cachip ca-on" type="button" data-copy="__CA__" aria-label="Copy the QYTH contract address">CA <code>__CA_SHORT__</code></button>
+      <a class="soc" href="https://x.com/qytheragent" target="_blank" rel="noopener" aria-label="Qythera on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"/></svg></a><a class="soc" href="https://github.com/Qytheragent" target="_blank" rel="noopener" aria-label="Qythera on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="btn light" href="/wallet">Open wallet</a>
+      <a class="btn dark" href="/#download">Download</a>
+    </div>
+  </div>
+</header>
+<div class="cabar" role="region" aria-label="QYTH contract address"><div class="in">
+  <span class="lbl">QYTH contract</span>
+  <span class="ca-off">Not launched. The official address will appear here, and only here.</span>
+  <span class="ca-on addr"><code>__CA__</code></span>
+  <button class="ca-on" type="button" data-copy="__CA__">Copy</button>
+  <a class="ca-on" href="https://robinhoodchain.blockscout.com/token/__CA__" target="_blank" rel="noopener">Blockscout</a>
+</div></div>
+
+<main class="wrap page" id="main">
+  <section class="hero">
+    <p class="pill"><b class="ca-off">Proposed</b><span class="ca-off">Not launched. There is no QYTH contract and nothing to buy.</span><b class="ca-on">Live</b><span class="ca-on">The only official contract is the one on this page.</span></p>
+    <h1>Use it.<br>Buy it back.<br>Burn it.</h1>
+    <p class="lede">QYTH would be tied to how much Qythera is used: half of the margin on paid hosted models buys it back, and spending it or leaving a stake early burns it, in public.</p>
+    <div class="ca"><span>Contract</span><b class="ca-off">None yet</b><b class="ca-on addr">__CA__</b><em>Published on this page, and only here, at launch. Any token using the name today is not ours.</em></div>
+  </section>
+
+  <section class="mech" aria-label="How QYTH moves">
+    <article><span class="tag">In · Buyback</span><strong>50%</strong><h2>Usage buys it back</h2><p>Qythera would keep a small margin on paid hosted-model usage. Half of that margin buys QYTH on the market, so the more the agent is used, the more QYTH is bought. The free shared key earns no margin.</p></article>
+    <article><span class="tag">Out · Spend</span><strong>10%</strong><h2>Spending burns it</h2><p>Pay for credit in QYTH and you get its full dollar value as credit. A tenth of the QYTH paid goes to the dead address; the rest pays for the hosted models and APIs the credit is spent on.</p></article>
+    <article><span class="tag">Hold · Stake</span><strong>20%</strong><h2>Holding pays in credit</h2><p>Staked QYTH would earn 20% a year of its dollar value as Qythera credit, paid daily, for models and APIs. A stake locks for 90 days and renews itself; leaving early burns 10%. Rewards are credit, so staking mints no QYTH.</p></article>
+  </section>
+
+  <section class="block">
+    <h2 class="title">One billion.<br>Never more.</h2>
+    <div class="stats">
+      <div><strong>1,000,000,000</strong><span>Total supply, fixed at mint</span></div>
+      <div><strong>0</strong><span>Burned so far: nothing is minted yet</span></div>
+      <div><strong>0</strong><span>New QYTH from staking: rewards are credit</span></div>
+      <div><strong>None</strong><span>Mint function after launch</span></div>
+    </div>
+    <ol class="path">
+      <li><b>Mint</b><p>All 1,000,000,000 QYTH minted once. No mint function after that.</p><span>Not yet</span></li>
+      <li><b>Launch</b><p>QYTH launches on Robinhood Chain mainnet, with its address published here.</p><span>Not yet</span></li>
+      <li><b>Liquidity</b><p>The official pool is listed on this page when it opens.</p><span>Not yet</span></li>
+      <li><b>Cycle</b><p>From then on usage buys QYTH back and spending burns it, so the supply in circulation only goes one way.</p><span>Not yet</span></li>
+    </ol>
+    <p class="note">Before step 1: an independent audit of the vault, the key factory and the ML-DSA-65 verifier.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="title">Where it goes</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Flow</th><th>Share</th><th>From</th><th>Goes to</th></tr></thead>
+      <tbody>
+        <tr><td>Buyback</td><td class="num">50%</td><td>Qythera's margin on paid hosted-model usage</td><td>QYTH bought on the market</td></tr>
+        <tr><td>Spend burn</td><td class="num">10%</td><td>QYTH paid for credit</td><td>The dead address, weekly</td></tr>
+        <tr><td>Running costs</td><td class="num">90%</td><td>QYTH paid for credit</td><td>The treasury, which pays for the models and APIs that credit is spent on</td></tr>
+        <tr><td>Exit burn</td><td class="num">10%</td><td>A stake left before its 90 days</td><td>The dead address, weekly</td></tr>
+        <tr><td>Staking reward</td><td class="num">20% / yr</td><td>The staked QYTH's dollar value</td><td>Your account, as daily credit</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block">
+    <h2 class="title">Launch</h2>
+    <dl class="launch">
+      <div><dt>Status</dt><dd><span class="ca-off">Not launched</span><span class="ca-on">Launched</span></dd></div>
+      <div><dt>Network</dt><dd>Robinhood Chain mainnet, chain 4663</dd></div>
+      <div><dt>Contract</dt><dd><span class="ca-off">None yet. The only official address will be the one on this page</span><code class="ca-on addr">__CA__</code></dd></div>
+      <div><dt>Launchpad</dt><dd>To be announced</dd></div>
+      <div><dt>Burns go to</dt><dd>The dead address, once a week, each burn a public transaction</dd></div>
+    </dl>
+  </section>
+
+  <section class="block">
+    <h2 class="title">Every burn, on chain.</h2>
+    <p class="center">Burns would go out once a week in one transaction to the dead address. Buybacks are listed here the same way, each with its transaction.</p>
+    <p class="empty">No burns or buybacks yet: QYTH isn't launched.</p>
+  </section>
+
+  <section class="block last">
+    <h2 class="title">Good to know</h2>
+    <ul class="know">
+      <li>You never need QYTH to use Qythera. The wallet, the vault and the free shared key work without it.</li>
+      <li>Staking rewards are Qythera credit, not tokens or cash. Credit can't be withdrawn.</li>
+      <li>The buyback follows usage: no margin, no buyback. Nothing here promises a price.</li>
+      <li>QYTH's price could go down as well as up. Nothing here is investment advice, and it may not be available where you live.</li>
+      <li>This is a draft. The numbers can change before launch.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a><p>A post-quantum vault on Robinhood Chain: live on testnet, and in an unaudited mainnet beta capped at 0.05 ETH.</p></div>
+    <div><b>Product</b><ul>
+      <li><a href="/wallet">Open the wallet</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#costs">Costs</a></li>
+    </ul></div>
+    <div><b>Learn</b><ul>
+      <li><a href="/docs">Guide</a></li>
+      <li><a href="/try">Playground</a></li>
+      <li><a href="/benchmark">Benchmark</a></li>
+      <li><a href="/tokenomics">Tokenomics</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul></div>
+    <div><b>Developers</b><ul><li><a href="/docs#agents">Agent payments</a></li><li><a href="/docs#source">Deploy from source</a></li><li><a href="/docs#network">Network details</a></li><li><a href="/docs#troubleshooting">Troubleshooting</a></li></ul></div>
+    <div><b>Legal</b><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refunds">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Qythera · beta</span><span>MIT licensed · unaudited</span></div>
+</footer>
+<script>/* copy the contract address */document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b||!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.innerHTML;b.textContent="Copied";setTimeout(()=>{b.innerHTML=t},1400)})})</script>
+</body>
+</html>

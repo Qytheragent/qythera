@@ -1,0 +1,15 @@
+{
+  "name": "qythera-agent",
+  "version": "0.1.0",
+  "description": "Qythera agent for the terminal: prompt, edit files and run commands with your own model key.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "qythera": "src/main.mjs" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@google/genai": "^3.7.0",
+    "openai": "^7.69.0"
+  },
+  "devDependencies": { "bun": "^1.4.5" }
+}

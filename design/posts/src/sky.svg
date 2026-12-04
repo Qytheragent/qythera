@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E4CC"/>
+      <stop offset=".3" stop-color="#F5C18C"/>
+      <stop offset=".55" stop-color="#F09450"/>
+      <stop offset=".75" stop-color="#E86B35"/>
+      <stop offset="1" stop-color="#D9542A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".7" r=".55">
+      <stop offset="0" stop-color="#FFF4D8" stop-opacity=".95"/>
+      <stop offset=".18" stop-color="#FFDDA6" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#FFB878" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FFB070" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9A8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFD9A8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="butte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EE9A63"/><stop offset="1" stop-color="#E07A45"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D2622F"/><stop offset="1" stop-color="#B9481F"/>
+    </linearGradient>
+    <linearGradient id="cliffL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7E2C12"/><stop offset=".75" stop-color="#A33C18"/><stop offset="1" stop-color="#D8683A"/>
+    </linearGradient>
+    <linearGradient id="cliffR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#7E2C12"/><stop offset=".75" stop-color="#A33C18"/><stop offset="1" stop-color="#D8683A"/>
+    </linearGradient>
+    <!-- noise displaces shapes so edges read as painted, not vector -->
+    <filter id="cloud" x="-20%" y="-50%" width="140%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="streak" x="-10%" y="-200%" width="120%" height="500%">
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .08" numOctaves="3" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="rock" x="-5%" y="-10%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".025 .07" numOctaves="3" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 0"/>
+    </filter>
+    <!-- one cumulus: shadowed base, body, sunlit crown -->
+    <g id="cu">
+      <g fill="#E9A06A"><ellipse cx="0" cy="34" rx="190" ry="34"/><circle cx="-70" cy="10" r="58"/><circle cx="60" cy="14" r="62"/></g>
+      <g fill="#FBDDB8"><circle cx="-110" cy="8" r="54"/><circle cx="-40" cy="-30" r="76"/><circle cx="50" cy="-22" r="70"/><circle cx="125" cy="6" r="50"/><circle cx="5" cy="-80" r="58"/></g>
+      <g fill="#FFF3E0"><circle cx="-52" cy="-52" r="44"/><circle cx="12" cy="-102" r="34"/><circle cx="56" cy="-48" r="36"/></g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#air)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- high cirrus -->
+  <g filter="url(#streak)" fill="#FFF0DC" opacity=".55">
+    <ellipse cx="420" cy="90" rx="360" ry="7"/>
+    <ellipse cx="1150" cy="70" rx="420" ry="6"/>
+    <ellipse cx="820" cy="150" rx="260" ry="5"/>
+    <ellipse cx="1420" cy="190" rx="200" ry="5"/>
+  </g>
+
+  <!-- cumulus, kept to the sides so the middle stays calm -->
+  <g filter="url(#cloud)">
+    <use href="#cu" transform="translate(250 300) scale(1.25)"/>
+    <use href="#cu" transform="translate(1350 260) scale(1.4)"/>
+    <use href="#cu" transform="translate(560 410) scale(.6)" opacity=".85"/>
+    <use href="#cu" transform="translate(1080 430) scale(.7)" opacity=".85"/>
+    <g fill="#F8C996" opacity=".8">
+      <ellipse cx="800" cy="470" rx="300" ry="12"/>
+      <ellipse cx="300" cy="500" rx="260" ry="10"/>
+      <ellipse cx="1300" cy="505" rx="280" ry="10"/>
+    </g>
+  </g>
+
+  <!-- sun -->
+  <circle cx="800" cy="600" r="46" fill="#FFF6E2" opacity=".9"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#7E3A1E" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+    <path d="M690 330 q8-7 15 0 q7-7 15 0"/>
+    <path d="M735 352 q6-5 11 0 q5-5 11 0"/>
+    <path d="M905 300 q7-6 13 0 q6-6 13 0"/>
+  </g>
+
+  <g filter="url(#rock)">
+    <!-- distant buttes -->
+    <path fill="url(#butte)" d="M0 625 L70 622 L90 572 L250 568 L268 618 L430 620 L520 612 L545 560 L690 556 L705 610 L900 616 L1010 610 L1030 552 L1160 548 L1182 606 L1330 612 L1360 578 L1500 574 L1520 616 L1600 618 V900 H0Z"/>
+    <g stroke="#F6B482" stroke-width="2" opacity=".55">
+      <path d="M95 588 H245 M100 602 H250 M550 578 H685 M552 592 H690 M1036 570 H1155 M1040 584 H1160"/>
+    </g>
+    <rect y="560" width="1600" height="110" fill="url(#haze)"/>
+    <!-- middle ridge -->
+    <path fill="url(#ridge)" d="M0 705 L110 694 L170 662 L320 656 L360 690 L540 702 L690 694 L840 708 L990 690 L1120 668 L1270 662 L1320 694 L1480 704 L1600 696 V900 H0Z"/>
+    <!-- foreground cliffs framing the scene -->
+    <path fill="url(#cliffL)" d="M0 430 L60 424 L92 448 L118 446 L126 520 L150 528 L160 640 L196 660 L210 760 L260 790 L300 960 H0Z"/>
+    <path fill="url(#cliffR)" d="M1600 400 L1530 396 L1500 420 L1470 418 L1462 500 L1440 510 L1428 630 L1392 648 L1380 750 L1330 785 L1290 960 H1600Z"/>
+    <g stroke="#C9552A" stroke-width="3" opacity=".6">
+      <path d="M0 470 H112 M0 540 H140 M0 610 H158 M0 690 H196"/>
+      <path d="M1600 450 H1478 M1600 530 H1452 M1600 600 H1436 M1600 690 H1396"/>
+    </g>
+    <!-- rim light on the sun-facing edges -->
+    <g stroke="#FFC48C" stroke-width="2.5" fill="none" opacity=".7">
+      <path d="M118 446 L126 520 M150 528 L160 640 M196 660 L210 760"/>
+      <path d="M1470 418 L1462 500 M1440 510 L1428 630 M1392 648 L1380 750"/>
+    </g>
+    <path fill="#8F3417" d="M0 820 C260 790 460 800 640 822 C840 846 1060 796 1280 806 C1430 812 1530 822 1600 818 V960 H0Z"/>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".16"/>
+</svg>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark — Qythera</title>
+<meta name="description" content="Gas for every Qythera vault action, measured in tests, and ML-DSA-65 against ECDSA timed in your own browser.">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qythera">
+<meta property="og:title" content="Benchmark — Qythera">
+<meta property="og:description" content="Gas for every Qythera vault action, measured in tests, and ML-DSA-65 against ECDSA timed in your own browser.">
+<meta property="og:url" content="__BASE__/benchmark">
+<meta property="og:image" content="__BASE__/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qythera: Sign with a key quantum computers can't forge, over a desert sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}.skip:focus{top:12px}
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC; --ember:#D9542A; --ok:#2F6B3B;
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --wrap:1200px;
+}
+/* Big screens: use the width instead of a fixed 1200px column. */
+@media (min-width:1360px){:root{--wrap:min(1600px,86vw)}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;border:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.mark{width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-21 -21 142 142%22%3E%3Cdefs%3E%3ClinearGradient id=%22q00%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q01%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q10%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q11%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q20%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q21%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q30%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q31%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22qf%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBF6EE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E6DCCB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22-21%22 y=%22-21%22 width=%22142%22 height=%22142%22 rx=%2232%22 fill=%22%231B1713%22/%3E%3Cg shape-rendering=%22geometricPrecision%22%3E%3Cpath d=%22M20 20L40 20L60 0L40 0Z%22 fill=%22url(%23q00)%22/%3E%3Cpath d=%22M40 20L40 40L60 20L60 0Z%22 fill=%22url(%23q01)%22/%3E%3Cpath d=%22M60 40L80 40L100 60L80 60Z%22 fill=%22url(%23q10)%22/%3E%3Cpath d=%22M80 20L80 40L100 60L100 40Z%22 fill=%22url(%23q11)%22/%3E%3Cpath d=%22M60 80L80 80L60 100L40 100Z%22 fill=%22url(%23q20)%22/%3E%3Cpath d=%22M60 60L60 80L40 100L40 80Z%22 fill=%22url(%23q21)%22/%3E%3Cpath d=%22M20 60L40 60L20 40L0 40Z%22 fill=%22url(%23q30)%22/%3E%3Cpath d=%22M20 60L20 80L0 60L0 40Z%22 fill=%22url(%23q31)%22/%3E%3Crect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Cpath d=%22M20.4 39.6V20.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 39.6V20.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 79.6V60.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M20.4 79.6V60.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+.links{display:flex;gap:2px;margin:0 auto;font-size:14px}
+.links a{padding:8px 12px;color:var(--muted);text-decoration:none}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a.tok{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:6px 13px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);white-space:nowrap}.links a.tok::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}.links a.tok:hover{border-color:var(--ink)}.links a,.menu>button{white-space:nowrap}
+.acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:6px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap;color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--card);border-color:var(--rule)}.btn.light:hover:not(:disabled){border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+
+.top{padding:64px 24px 40px;border-bottom:1px solid var(--rule)}
+.top h1{font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-.035em}
+.top p{margin-top:14px;color:var(--muted);max-width:58ch}
+
+.play{display:grid;grid-template-columns:repeat(3,1fr)}
+.panel{padding:28px 24px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel:first-child{border-left:0}
+.panel .n{font:500 13px var(--mono);color:var(--muted)}
+.panel h2{font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.panel>p{color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:96px;resize:vertical;font:14px/1.5 var(--sans);padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+dt{color:var(--muted)}dd{text-align:right;font-variant-numeric:tabular-nums}
+.hex{font:11px/1.5 var(--mono);color:var(--muted);word-break:break-all;max-height:7.5em;overflow:auto;padding:8px 10px;background:var(--card);border:1px solid var(--rule);border-radius:6px}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details .hex{margin-top:8px}
+.lattice{display:grid;grid-template-columns:repeat(22,1fr);gap:2px;padding:10px;background:var(--card);border:1px solid var(--rule);border-radius:6px}
+.lattice i{aspect-ratio:1;border-radius:1px;background:rgba(27,23,19,.07)}
+.lattice i.on{background:var(--ink)}.lattice i.on.alt{background:var(--ember)}
+.hint{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:13px var(--sans);padding:5px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--muted);cursor:pointer}
+.chips button:hover,.chips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.warn{font-size:13px;color:var(--ember)}
+.results{list-style:none;padding:0;display:grid;gap:8px}
+.results li{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--rule);border-left-width:3px;border-radius:6px;background:var(--card);font-size:13px}
+.results li.pass{border-left-color:var(--ok)}.results li.fail{border-left-color:var(--ember)}
+.results b{font-weight:600;font-size:14px}.pass b{color:var(--ok)}.fail b{color:var(--ember)}
+.results span{color:var(--muted)}
+
+section{border-top:1px solid var(--rule);padding:40px 24px}
+section h2{font-weight:500;font-size:28px;letter-spacing:-.025em}
+section>p{margin-top:10px;color:var(--muted);max-width:64ch}
+table{margin-top:18px;border-collapse:collapse;font-size:15px;width:100%;max-width:760px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding:40px 24px 32px;border-top:1px solid var(--rule);font-size:14px}
+.foot p{margin-top:8px;color:var(--muted);max-width:30ch}
+.foot b{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr;padding:32px 20px}.foot>div:first-child{grid-column:1/-1}.legal{flex-direction:column;gap:2px;padding:16px 20px}}
+
+@media (max-width:900px){
+  .links{display:none}.nav .wrap{justify-content:space-between}
+  .top{padding:44px 20px 28px}
+  .play{grid-template-columns:1fr}
+  .panel{border-left:0;border-top:1px solid var(--rule);padding:24px 20px}.panel:first-child{border-top:0}
+  section{padding:32px 20px}
+  th,td{padding:10px 8px}
+}
+.bench{margin-top:18px;max-width:760px}
+.bench td[data-op]{color:var(--ink)}
+td.num{white-space:nowrap}
+.method{display:grid;grid-template-columns:160px 1fr;gap:14px 24px;margin-top:18px;max-width:860px;font-size:15px}
+.method dt{color:var(--muted)}.method dd{text-align:left;font-variant-numeric:normal}
+@media (max-width:900px){.method{grid-template-columns:1fr;gap:4px}.method dd{margin-bottom:12px}}
+.runrow{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.src{font-size:13px;color:var(--muted)}
+section .hint{margin-top:12px;max-width:64ch}
+.top+section{border-top:0}
+code{font:13px var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a>
+    <nav class="links" aria-label="Main">
+      <a href="/try">Try it</a><a href="/docs">Guide</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a class="tok" href="/tokenomics">Tokenomics</a>
+    </nav>
+    <div class="acts">
+      <a class="btn light" href="/wallet">Open wallet</a>
+      <a class="btn dark" href="/#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="top">
+    <h1>Benchmark</h1>
+    <p>What a post-quantum signature costs: gas for each vault action, measured in the project's tests, and ML-DSA-65 timed against ECDSA in your own browser.</p>
+  </div>
+
+  <section id="gas">
+    <h2>Gas per action</h2>
+    <p>Checking an ML-DSA-65 signature in the EVM is heavy work. Registering the key once moves most of it out of every later action.</p>
+    <table>
+      <thead><tr><th>Action</th><th class="num">Gas</th><th>Measured in</th></tr></thead>
+      <tbody>
+        <tr><td>Owner action, key registered</td><td class="num">3,782,632</td><td class="src">forge test</td></tr>
+        <tr><td>Owner action, key not registered</td><td class="num">9,295,283</td><td class="src">forge test</td></tr>
+        <tr><td>Register a key (once per key)</td><td class="num">14,111,614</td><td class="src">forge test</td></tr>
+        <tr><td>Rotate the owner key</td><td class="num">4,232,858</td><td class="src">wallet test, testnet fork</td></tr>
+        <tr><td>Send after rotating, new key registered</td><td class="num">3,774,281</td><td class="src">wallet test, testnet fork</td></tr>
+        <tr><td>Agent payment within allowance</td><td class="num">66,686</td><td class="src">forge test</td></tr>
+        <tr><td>For scale: one ECDSA check (ecrecover)</td><td class="num">3,000</td><td class="src">EVM precompile price</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Every ML-DSA-65 signature is different, so the same action moves by a few thousand gas from run to run. The forge numbers come from <code>test_gas_signedTransfer</code> in <code>test/QVault.t.sol</code>. Agent payments carry no post-quantum signature: the agent signs with its own ECDSA key, inside the allowance the owner set. See <a href="/#costs">what this costs in dollars</a>.</p>
+  </section>
+
+  <section id="speed">
+    <h2>Speed in your browser</h2>
+    <p>The same libraries the wallet uses, @noble/post-quantum and @noble/curves, timed on this device. Nothing is sent anywhere.</p>
+    <div class="runrow"><button class="btn dark" id="run" type="button">Run the benchmark</button><span class="src">Your device: <span id="threads"></span></span></div>
+    <table class="bench" id="bench">
+      <thead><tr><th>Operation</th><th class="num">ML-DSA-65</th><th class="num">ECDSA (secp256k1)</th></tr></thead>
+      <tbody>
+        <tr><td>Make a key</td><td class="num" data-op="ml-keygen">–</td><td class="num" data-op="ec-keygen">–</td></tr>
+        <tr><td>Sign a 32-byte digest</td><td class="num" data-op="ml-sign">–</td><td class="num" data-op="ec-sign">–</td></tr>
+        <tr><td>Check the signature</td><td class="num" data-op="ml-verify">–</td><td class="num" data-op="ec-verify">–</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" id="bench-note" aria-live="polite" hidden></p>
+  </section>
+
+  <section id="sizes">
+    <h2>Sizes</h2>
+    <table>
+      <thead><tr><th></th><th class="num">ML-DSA-65</th><th class="num">ECDSA (secp256k1)</th></tr></thead>
+      <tbody>
+        <tr><td>Public key</td><td class="num">1,952 bytes</td><td class="num">33 bytes</td></tr>
+        <tr><td>Signature</td><td class="num">3,309 bytes</td><td class="num">65 bytes</td></tr>
+        <tr><td>Seed you back up</td><td class="num">32 bytes</td><td class="num">32 bytes</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="method">
+    <h2>How it was run</h2>
+    <dl class="method">
+      <dt>Contracts</dt>
+      <dd>Solidity 0.8.37 with via-IR, optimizer on at 200 runs, EVM version Cancun. Built and tested with Foundry (forge 1.9.0).</dd>
+      <dt>forge test</dt>
+      <dd><code>forge test -vv</code>, all 20 tests passing, run on 4 December 2026. <code>test_gas_signedTransfer</code> reads <code>gasleft()</code> around each call (registering a key is two calls, <code>registerA</code> and <code>registerT</code>, counted together), so its numbers are the gas spent inside the vault. They leave out the 21,000 base cost of a transaction and the calldata for the 3.3 KB signature.</dd>
+      <dt>Wallet test</dt>
+      <dd><code>node test.mjs</code> runs the wallet's own code against a local anvil fork of Robinhood Chain Testnet (chain 46630). Its numbers come from transaction receipts, so they are the whole transaction. Nothing is sent to a real network.</dd>
+      <dt>In your browser</dt>
+      <dd>@noble/post-quantum 0.7.1 and @noble/curves 2.4.0, bundled into this page. The digest is 32 random bytes, like the EIP-712 digest the wallet signs. Browsers round timers, so very fast operations show coarse steps.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Qythera</a><p>A post-quantum vault on Robinhood Chain: live on testnet, and in an unaudited mainnet beta capped at 0.05 ETH.</p></div>
+    <div><b>Product</b><ul>
+      <li><a href="/wallet">Open the wallet</a></li>
+      <li><a href="/#download">Download</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#costs">Costs</a></li>
+    </ul></div>
+    <div><b>Learn</b><ul>
+      <li><a href="/docs">Guide</a></li>
+      <li><a href="/try">Playground</a></li>
+      <li><a href="/benchmark">Benchmark</a></li>
+      <li><a href="/tokenomics">Tokenomics</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+    </ul></div>
+    <div><b>Developers</b><ul><li><a href="/docs#agents">Agent payments</a></li><li><a href="/docs#source">Deploy from source</a></li><li><a href="/docs#network">Network details</a></li><li><a href="/docs#troubleshooting">Troubleshooting</a></li></ul></div>
+    <div><b>Legal</b><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refunds">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Qythera · beta</span><span>MIT licensed · unaudited</span></div>
+</footer>
+<!--APP-->
+</body>
+</html>

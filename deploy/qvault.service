@@ -1,0 +1,21 @@
+# systemd unit for the QVault site. Caddy in front terminates HTTPS and proxies to 127.0.0.1:8417.
+[Unit]
+Description=QVault site (landing page, wallet, downloads, installers)
+After=network.target
+
+[Service]
+User=qvault
+WorkingDirectory=/opt/qvault
+ExecStart=/usr/bin/node web/serve.mjs 8417
+# The shared model keys (QYTHERA_SHARED_NVIDIA_KEY, QYTHERA_SHARED_ANTHROPIC_KEY): a root-only file the owner writes.
+EnvironmentFile=-/etc/qvault/shared-keys.env
+# /var/lib/qvault: the shared key's daily request counts.
+StateDirectory=qvault
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,865 @@
+<title>Qythera</title>
+<meta name="description" content="A smart account on Robinhood Chain where every withdrawal needs an ML-DSA-65 signature, verified on-chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}.skip:focus{top:12px}
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC;
+  --ember:#D9542A; --glass:rgba(255,250,242,.78);
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --wrap:1200px;
+}
+/* Big screens: use the width instead of a fixed 1200px column. */
+@media (min-width:1360px){:root{--wrap:min(1600px,86vw)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:60px;padding:0 24px;border:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.mark{width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-21 -21 142 142%22%3E%3Cdefs%3E%3ClinearGradient id=%22q00%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q01%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2230%22 x2=%2250%22 y2=%2210%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q10%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q11%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2230%22 x2=%2290%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23A93D19%22/%3E%3Cstop offset=%221%22 stop-color=%22%235F2210%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q20%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%2382301A%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D160A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q21%22 gradientUnits=%22userSpaceOnUse%22 x1=%2270%22 y1=%2270%22 x2=%2250%22 y2=%2290%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q30%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23F7A274%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E4663A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22q31%22 gradientUnits=%22userSpaceOnUse%22 x1=%2230%22 y1=%2270%22 x2=%2210%22 y2=%2250%22%3E%3Cstop offset=%220%22 stop-color=%22%23E35E31%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4421C%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22qf%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBF6EE%22/%3E%3Cstop offset=%221%22 stop-color=%22%23E6DCCB%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%22-21%22 y=%22-21%22 width=%22142%22 height=%22142%22 rx=%2232%22 fill=%22%231B1713%22/%3E%3Cg shape-rendering=%22geometricPrecision%22%3E%3Cpath d=%22M20 20L40 20L60 0L40 0Z%22 fill=%22url(%23q00)%22/%3E%3Cpath d=%22M40 20L40 40L60 20L60 0Z%22 fill=%22url(%23q01)%22/%3E%3Cpath d=%22M60 40L80 40L100 60L80 60Z%22 fill=%22url(%23q10)%22/%3E%3Cpath d=%22M80 20L80 40L100 60L100 40Z%22 fill=%22url(%23q11)%22/%3E%3Cpath d=%22M60 80L80 80L60 100L40 100Z%22 fill=%22url(%23q20)%22/%3E%3Cpath d=%22M60 60L60 80L40 100L40 80Z%22 fill=%22url(%23q21)%22/%3E%3Cpath d=%22M20 60L40 60L20 40L0 40Z%22 fill=%22url(%23q30)%22/%3E%3Cpath d=%22M20 60L20 80L0 60L0 40Z%22 fill=%22url(%23q31)%22/%3E%3Crect x=%2220%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2220%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Crect x=%2220%22 y=%2260%22 width=%2220%22 height=%2220%22 fill=%22url(%23qf)%22/%3E%3Cpath d=%22M20.4 39.6V20.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 39.6V20.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M60.4 79.6V60.4H79.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3Cpath d=%22M20.4 79.6V60.4H39.6%22 fill=%22none%22 stroke=%22rgba(255%2C255%2C255%2C.7)%22 stroke-width=%22.8%22 stroke-linecap=%22square%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+.links{display:flex;align-items:center;gap:2px;margin:0 auto;font-size:14px}
+.links>a,.menu>button{display:block;padding:8px 12px;border:0;background:none;font:inherit;color:var(--muted);text-decoration:none;cursor:pointer}
+.links>a:hover,.menu>button:hover,.menu>button[aria-expanded=true]{color:var(--ink)}
+.links a.tok{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:6px 13px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);white-space:nowrap}.links a.tok::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}.links a.tok:hover{border-color:var(--ink)}.links a,.menu>button{white-space:nowrap}
+.menu{position:relative}
+.menu>button::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.drop{display:none;position:absolute;left:0;top:100%;min-width:264px;padding:6px;background:var(--card);border:1px solid var(--rule);border-radius:8px;box-shadow:0 18px 40px -24px rgba(60,30,10,.35)}
+.menu>button[aria-expanded=true]+.drop{display:block}
+@media (hover:hover){.menu:hover>.drop{display:block}}
+.drop a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none}
+.drop a:hover{background:var(--paper)}
+.drop b{display:block;font-weight:500}.drop span{color:var(--muted);font-size:13px}
+.nav .acts{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:6px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--card);border-color:var(--rule)}
+.btn.light:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{text-align:center;padding:88px 24px 0;position:relative;overflow:hidden}
+.hero h1{font-weight:500;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;max-width:19ch;margin:0 auto;text-wrap:balance}
+.hero p{max-width:46ch;margin:22px auto 0;color:var(--muted);font-size:17px}
+.hero .ctas{display:flex;gap:10px;justify-content:center;margin-top:28px}
+.stage{position:relative;margin:56px -24px 0;height:520px;background:url(sky.svg) center 60%/cover;
+  --fade:linear-gradient(transparent 0,#000 14%,#000 82%,transparent);-webkit-mask:var(--fade);mask:var(--fade)}
+.flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:24px}
+.pane{background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.7);border-radius:8px;text-align:left;font-size:13px;box-shadow:0 18px 40px -24px rgba(120,40,10,.45)}
+.tx{width:240px;padding:14px}
+.tx .row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(27,23,19,.08)}
+.tx .row:first-of-type{border-top:0}
+.tx b{font-weight:500}.tx .k{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+.pane h4{font:600 12px var(--sans);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.frame{position:relative;padding:14px;width:248px;outline:1px solid #fff}
+.frame::before,.frame::after,.frame .h1,.frame .h2{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1px solid var(--ember)}
+.frame::before{left:-4px;top:-4px}.frame::after{right:-4px;top:-4px}.frame .h1{left:-4px;bottom:-4px}.frame .h2{right:-4px;bottom:-4px}
+.lattice{display:grid;grid-template-columns:repeat(22,1fr);gap:2px;margin:6px 0 8px}
+.lattice i{aspect-ratio:1;border-radius:1px;background:rgba(27,23,19,.07);transition:background .25s}
+.lattice i.on{background:var(--ink)}.lattice i.on.alt{background:var(--ember)}
+.ok{width:220px;padding:14px}
+.ok .tick{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;margin-bottom:10px}
+.ok dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.ok dt{color:var(--muted)}.ok dd{text-align:right}
+.wire{flex:0 0 72px;height:1px;position:relative}
+.wire::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 10px);transform-origin:left;transform:scaleX(0);transition:transform .6s ease}
+.step-in{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.play .step-in.show{opacity:1;transform:none}
+.play .wire.show::after{transform:scaleX(1)}
+.replay{position:absolute;right:24px;top:18%;font:500 12px var(--sans);background:var(--glass);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;cursor:pointer}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.facts div{padding:22px 24px;border-left:1px solid var(--rule)}.facts div:first-child{border-left:0}
+.facts strong{display:block;font-weight:500;font-size:22px;letter-spacing:-.02em}
+.facts span{color:var(--muted);font-size:13px}
+
+/* sections */
+section{border-top:1px solid var(--rule);scroll-margin-top:60px}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:64px 24px 40px;align-items:end}
+.head h2{font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em;max-width:14ch}
+.head p{color:var(--muted);max-width:42ch;justify-self:end}
+
+/* roles */
+.roles{display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--rule)}
+.role-list{border-right:1px solid var(--rule)}
+.role{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:18px 24px;font:inherit;color:var(--muted);cursor:pointer}
+.role:last-child{border-bottom:0}
+.role .t{font-weight:500;color:var(--ink);display:flex;justify-content:space-between}
+.role .d{display:none;margin-top:8px;font-size:14px;max-width:40ch}
+.role[aria-selected=true]{background:var(--card)}
+.role[aria-selected=true] .d{display:block}
+.role ul{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.role li{padding-left:18px;position:relative;margin-top:4px}.role li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:4px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg)}
+.role-view{position:relative;min-height:380px;background:url(sky.svg) center/cover;display:grid;place-items:center;padding:32px}
+.role-view .pane{width:min(360px,100%);padding:16px}
+.role-view .pane p{margin-top:6px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(27,23,19,.06)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.step{position:relative;text-align:left;padding:24px;border:0;border-left:1px solid var(--rule);background:none;font:inherit;color:inherit;cursor:pointer}
+.step:first-child{border-left:0}
+.step[aria-selected=true]{background:var(--card)}
+.step[aria-selected=true]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink)}
+.step .n{font:500 13px var(--mono);color:var(--muted)}
+.step .t{display:block;font-weight:500;font-size:18px;margin:28px 0 6px;letter-spacing:-.01em}
+.step p{color:var(--muted);font-size:14px}
+.step-view{min-height:380px;background:url(sky.svg) center 45%/cover;display:grid;place-items:center;padding:48px 24px;border-top:1px solid var(--rule)}
+.step-view .pane,.use-art .pane{width:min(380px,100%);padding:16px}
+
+/* drawn frame: the outline draws itself, the corners pop, then the content rises */
+.drawn{position:relative}
+.drawn .ln{position:absolute;background:#fff;animation:.16s linear both}
+.drawn .ln.t{left:-6px;right:-6px;top:-6px;height:1px;transform-origin:left;animation-name:sx}
+.drawn .ln.r{top:-6px;bottom:-6px;right:-6px;width:1px;transform-origin:top;animation-name:sy;animation-delay:.16s}
+.drawn .ln.b{left:-6px;right:-6px;bottom:-6px;height:1px;transform-origin:right;animation-name:sx;animation-delay:.32s}
+.drawn .ln.l{top:-6px;bottom:-6px;left:-6px;width:1px;transform-origin:bottom;animation-name:sy;animation-delay:.48s}
+.drawn .hd{position:absolute;width:7px;height:7px;background:#fff;border:1px solid var(--ember);animation:pop .18s .62s both}
+.hd.a{left:-9px;top:-9px}.hd.b{right:-9px;top:-9px}.hd.c{right:-9px;bottom:-9px}.hd.d{left:-9px;bottom:-9px}
+.drawn .body{animation:rise .35s .5s both}
+@keyframes sx{from{transform:scaleX(0)}}
+@keyframes sy{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin-top:6px}.kv dt{color:var(--muted)}.kv dd{text-align:right}
+.sig{margin-top:12px;color:var(--muted);word-break:break-all}
+
+/* use cases */
+.use-tabs{display:flex;border-top:1px solid var(--rule);overflow:auto hidden;scrollbar-width:none}
+.use-tab{position:relative;padding:16px 24px;border:0;border-right:1px solid var(--rule);background:none;font:500 15px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.use-tab[aria-selected=true]{color:var(--ink);background:var(--card)}
+.use-tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
+.use{display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--rule)}
+.use-copy{padding:32px 24px;border-right:1px solid var(--rule)}
+.use-copy h3{font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.15;max-width:18ch}
+.use-copy p{color:var(--muted);margin-top:12px;max-width:40ch}
+.use-copy ul{margin:20px 0 0;padding:0;list-style:none;font-size:14px}
+.use-copy li{padding:10px 0;border-top:1px solid var(--rule)}
+.use-art{min-height:380px;background:url(sky.svg) 70% 40%/cover;display:grid;place-items:center;padding:40px 24px}
+
+/* costs */
+table{width:100%;border-collapse:collapse;border-top:1px solid var(--rule);font-size:15px}
+th,td{text-align:left;padding:16px 24px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{padding:16px 24px 28px;color:var(--muted);font-size:13px}
+
+/* limits */
+.limits{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--rule)}
+.limits div{padding:24px;border-bottom:1px solid var(--rule)}
+.limits div:nth-child(odd){border-right:1px solid var(--rule)}
+.limits h3{font-weight:500;font-size:17px;margin-bottom:4px}.limits p{color:var(--muted);font-size:14px;max-width:48ch}
+
+/* closing */
+.close{position:relative;text-align:center;padding:120px 24px;background:url(sky.svg) center 70%/cover;color:var(--ink)}
+.close h2{font-weight:500;font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1.05}
+.close p{margin:14px auto 26px;max-width:44ch}
+.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px;padding:40px 24px 32px;border-top:1px solid var(--rule);font-size:14px}
+.foot p{margin-top:8px;color:var(--muted);max-width:30ch}
+.foot b{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-bottom:10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;gap:12px;padding:18px 24px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+@media (max-width:1180px){.links>a.opt{display:none}}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr;padding:32px 20px}.foot>div:first-child{grid-column:1/-1}.legal{flex-direction:column;gap:2px;padding:16px 20px}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.plan{display:flex;flex-direction:column;padding:28px 24px;border-left:1px solid var(--rule)}.plan:first-child{border-left:0}
+.plan.now{background:var(--card)}
+.plan h3{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:18px;letter-spacing:-.01em}
+.plan .price{margin-top:18px;font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.plan .price small{margin-left:4px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.plan .bill{margin-top:6px;font-size:13px;color:var(--muted)}
+.pside{justify-self:end;display:grid;gap:16px;justify-items:start}.pside p{justify-self:start}
+.period{display:inline-flex;padding:3px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.period button{font:500 14px var(--sans);padding:6px 12px;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.period button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.period span{font-weight:400;font-size:12px;opacity:.8;margin-left:4px}
+.plan .for{margin-top:10px;color:var(--muted);font-size:14px;max-width:32ch}
+.plan ul{flex:1;margin:22px 0 24px;padding:0;list-style:none;font-size:14px}
+.plan li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--rule)}
+.plan li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:4px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg)}
+.plan .btn{justify-content:center}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+
+/* download */
+.dl{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.dl article{display:flex;flex-direction:column;gap:2px;padding:24px;border-left:1px solid var(--rule)}.dl article:first-child{border-left:0}
+.dl h3{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:18px;letter-spacing:-.01em;margin-bottom:10px}
+.dl .chip{display:none}.dl .mine{background:var(--card)}.dl .mine .chip{display:inline}
+.dl .file{font:500 13px var(--mono)}.dl .size{color:var(--muted);font-size:13px}
+.dl p{flex:1;color:var(--muted);font-size:14px;margin-top:12px;max-width:34ch}
+.dl .btn{align-self:flex-start;margin-top:18px}.dl .mine .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dl .sum{font:11px/1.5 var(--mono);color:var(--muted);word-break:break-all;margin-top:14px}
+.install{display:grid;gap:10px;padding:20px 24px;border-top:1px solid var(--rule)}
+.install h3{font-weight:500;font-size:15px}
+.cmd{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px}
+.cmd span{color:var(--muted);font-size:13px}
+.cmd code{font:13px var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.cmd[hidden]{display:none}
+.install .more{justify-self:start;border:0;background:none;padding:0;font:13px var(--sans);color:var(--muted);text-decoration:underline;cursor:pointer}
+.dl .req{color:var(--muted);font-size:13px;margin-top:6px}
+.agent{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.agent>div{padding:24px;min-width:0}.agent>div+div{border-left:1px solid var(--rule)}
+.agent h3{font-weight:500;font-size:16px;margin-bottom:12px}.agent h3:not(:first-child){margin-top:28px}
+.agent table{border-top:0;font-size:14px}.agent th,.agent td{padding:9px 12px 9px 0}
+.agent code,.install code.inline,.files code{font:12px var(--mono)}
+.agent ul{color:var(--muted);font-size:14px;padding-left:18px;display:grid;gap:6px}
+.agent .note{padding:14px 0 0}
+.term{font:12px/1.6 var(--mono);background:var(--ink);color:var(--paper);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0}
+.agentdl{border-top:1px solid var(--rule);padding:20px 24px 4px}
+.agentdl h3{font-weight:500;font-size:15px;margin-bottom:8px}
+.files{border-top:0;font-size:14px}.files th,.files td{padding:10px 12px 10px 0;vertical-align:top}
+.files .sum{font:11px/1.5 var(--mono);color:var(--muted);word-break:break-all;max-width:36ch}
+.agentdl .note{padding:12px 0 16px}
+
+#networks table{width:100%;border-collapse:collapse;font-size:15px}
+#networks th,#networks td{text-align:left;padding:14px 24px;border-bottom:1px solid var(--rule)}
+#networks th{font-weight:500;color:var(--muted);font-size:13px}
+@media (max-width:900px){#networks table{font-size:14px}#networks th,#networks td{padding:12px 10px}#networks th:first-child,#networks td:first-child{padding-left:20px}}
+/* calculator */
+.calc{display:grid;grid-template-columns:5fr 7fr;border-top:1px solid var(--rule)}
+.calc .in{padding:24px;border-right:1px solid var(--rule);display:grid;gap:10px;align-content:start}
+.calc h3{font-weight:500;font-size:17px}
+.calc label{font-size:13px;color:var(--muted)}
+.calc .amt{display:flex;align-items:baseline;gap:8px}
+.calc input[type=number]{width:120px;font:500 28px var(--sans);letter-spacing:-.02em;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);padding:2px 0}
+.calc input[type=range]{width:100%;accent-color:var(--ink)}
+.calc .gas{font-size:13px;color:var(--muted)}
+.calc .out{display:grid;grid-template-columns:repeat(3,1fr)}
+.calc .out div{padding:24px;border-left:1px solid var(--rule)}.calc .out div:first-child{border-left:0}
+.calc .out strong{display:block;font-weight:500;font-size:30px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.calc .out span{color:var(--muted);font-size:13px}
+
+/* faq */
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}.faq details:last-child{border-bottom:0}
+.faq summary{display:flex;justify-content:space-between;gap:24px;padding:20px 24px;font-weight:500;font-size:17px;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 20px/1 var(--sans);color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq details[open]{background:var(--card)}
+.faq details p{padding:0 24px 22px;color:var(--muted);max-width:68ch}
+.head a{color:var(--ink)}
+
+@media (max-width:900px){
+  .cmd{grid-template-columns:1fr auto}.cmd span{grid-column:1/-1}
+  .calc{grid-template-columns:1fr}.calc .in{border-right:0;border-bottom:1px solid var(--rule);padding:20px}
+  .calc .out{grid-template-columns:1fr}.calc .out div{border-left:0;border-top:1px solid var(--rule);padding:16px 20px}.calc .out div:first-child{border-top:0}
+  .plans{grid-template-columns:1fr}.plan{border-left:0;border-top:1px solid var(--rule)}.plan:first-child{border-top:0}
+  .agent{grid-template-columns:1fr}.agent>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .files thead{display:none}.files tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.files td{border:0;padding:2px 0}.files td.num{text-align:left}
+  .dl{grid-template-columns:1fr}.dl article{border-left:0;border-top:1px solid var(--rule)}.dl article:first-child{border-top:0}
+  .links{display:none}.nav .wrap{justify-content:space-between}
+  .stage{height:auto;padding:40px 16px 90px}
+  .flow{position:static;flex-direction:column;gap:20px;padding:0}
+  .wire{display:none}
+  .replay{position:static;display:block;margin:20px auto 0}
+  .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div{border-top:1px solid var(--rule)}
+  .head{grid-template-columns:1fr;gap:12px;padding:48px 20px 28px}.head p,.pside{justify-self:start}
+  .roles,.limits,.use{grid-template-columns:1fr}.role-list,.use-copy{border-right:0}
+  .steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}.step{border-top:1px solid var(--rule)}
+  .step .t{margin-top:16px}
+  .use-copy{border-bottom:1px solid var(--rule)}
+  .limits div:nth-child(odd){border-right:0}
+  th,td{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .step-in,.wire::after,.lattice i{transition:none}
+  .drawn *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Qythera</a>
+    <nav class="links" aria-label="Main">
+      <div class="menu"><button type="button" aria-expanded="false" aria-controls="m-product">Product</button>
+        <div class="drop" id="m-product">
+          <a href="#keys"><b>Access levels</b><span>Owner, rotation, agent, relayer</span></a>
+          <a href="#how"><b>How it works</b><span>From signature to settlement</span></a>
+          <a href="#costs"><b>Costs</b><span>Gas, measured</span></a>
+          <a href="#limits"><b>Limits</b><span>What Qythera doesn't protect</span></a>
+        </div></div>
+      <div class="menu"><button type="button" aria-expanded="false" aria-controls="m-uses">Use cases</button>
+        <div class="drop" id="m-uses">
+          <a href="#uses" data-use="0"><b>AI agents</b><span>A capped key for x402 payments</span></a>
+          <a href="#uses" data-use="1"><b>Long-term holdings</b><span>Savings behind a post-quantum key</span></a>
+          <a href="#uses" data-use="2"><b>Gasless signing</b><span>Sign here, let anyone submit</span></a>
+        </div></div>
+      <a href="#agent" class="opt">Agent</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="acts">
+      <a class="btn dark" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Sign with a key quantum computers can't forge.</h1>
+      <p>Qythera is a smart account on Robinhood Chain. Every withdrawal needs an ML-DSA-65 signature, checked by the contract itself. Your AI agent gets a daily allowance, nothing more.</p>
+      <div class="ctas">
+        <a class="btn light" href="#how">See how it works</a>
+        <a class="btn dark" href="#download" id="hero-dl">Download the wallet</a>
+      </div>
+
+      <div class="stage" id="stage" aria-label="A real transfer from a Robinhood Chain testnet fork: signed with ML-DSA-65 and verified by the vault">
+        <div class="flow">
+          <div class="pane tx step-in" data-at="0">
+            <h4>Transfer</h4>
+            <div class="row"><span class="k">Send</span><b>0.001 ETH</b></div>
+            <div class="row"><span class="k">To</span><span class="mono">0x7099…79C8</span></div>
+            <div class="row"><span class="k">Valid for</span><b>30 min</b></div>
+            <div class="row"><span class="k">Nonce</span><b>0</b></div>
+          </div>
+          <span class="wire" data-at="700" aria-hidden="true"></span>
+          <div class="pane frame step-in" data-at="900">
+            <span class="h1"></span><span class="h2"></span>
+            <h4>ML-DSA-65 signature</h4>
+            <div class="lattice" id="lattice" aria-hidden="true"></div>
+            <div class="mono" id="bytes">0 / 3,309 bytes</div>
+          </div>
+          <span class="wire" data-at="3300" aria-hidden="true"></span>
+          <div class="pane ok step-in" data-at="3500">
+            <div class="tick" aria-hidden="true">✓</div>
+            <h4>Verified on-chain</h4>
+            <dl><dt>Gas</dt><dd>3.81M</dd><dt>Cost</dt><dd>≈ $0.12</dd><dt>Relayer</dt><dd>paid gas only</dd><dt>Network</dt><dd>testnet fork</dd></dl>
+          </div>
+        </div>
+        <button class="replay" id="replay" type="button">Replay</button>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><strong>FIPS 204</strong><span>ML-DSA-65, NIST level 3</span></div>
+      <div><strong>On-chain</strong><span>No off-chain verifier to trust</span></div>
+      <div><strong>Same address</strong><span>Rotate keys without moving funds</span></div>
+      <div><strong>20 tests</strong><span>Replay, tampering, caps, deadlines</span></div>
+    </div>
+
+    <section id="keys">
+      <div class="head">
+        <h2>One vault, four kinds of access</h2>
+        <p>Only the post-quantum key can move funds or change settings. Everything else is either capped or powerless.</p>
+      </div>
+      <div class="roles">
+        <div class="role-list" role="tablist" aria-label="Access levels">
+          <button class="role" role="tab" aria-selected="true" aria-controls="role-view" data-i="0">
+            <span class="t">Owner key <span>ML-DSA-65</span></span>
+            <span class="d">Moves any amount and changes settings. It is a 32-byte seed that only you hold; the chain only sees signatures.
+              <ul><li>1,952-byte public key, stored as contract code</li><li>Each signature names the chain, the vault and a deadline</li></ul></span>
+          </button>
+          <button class="role" role="tab" aria-selected="false" aria-controls="role-view" data-i="1">
+            <span class="t">Key rotation <span>same address</span></span>
+            <span class="d">Sign once with the old key to install a new one. Old signatures stop working right away.
+              <ul><li>Deposits and approvals stay where they are</li><li>Nothing to migrate</li></ul></span>
+          </button>
+          <button class="role" role="tab" aria-selected="false" aria-controls="role-view" data-i="2">
+            <span class="t">Agent allowance <span>capped</span></span>
+            <span class="d">Give an AI agent an everyday key that can send one asset, up to a daily limit, until an end date.
+              <ul><li>About 67k gas per payment, no post-quantum signature</li><li>Revoke any time with one owner signature</li></ul></span>
+          </button>
+          <button class="role" role="tab" aria-selected="false" aria-controls="role-view" data-i="3">
+            <span class="t">Relayers <span>no power</span></span>
+            <span class="d">Anyone can submit your signed action and pay its gas. They can't change the amount, the receiver or the gas it gets.
+              <ul><li>A failed call reverts; the signature stays valid until its deadline</li></ul></span>
+          </button>
+        </div>
+        <div class="role-view" id="role-view" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="head">
+        <h2>From signature to settlement</h2>
+        <p>What happens between pressing send and the funds moving. No step relies on an ECDSA key.</p>
+      </div>
+      <div class="steps" role="tablist" aria-label="Steps">
+        <button class="step" role="tab" aria-controls="step-view"><span class="n">1</span><span class="t">Sign the action</span><p>Your ML-DSA-65 key signs a 32-byte digest of the action, its gas and its deadline.</p></button>
+        <button class="step" role="tab" aria-controls="step-view"><span class="n">2</span><span class="t">Anyone submits it</span><p>A relayer, or you, sends the transaction and pays gas. Submitting gives no authority.</p></button>
+        <button class="step" role="tab" aria-controls="step-view"><span class="n">3</span><span class="t">The contract verifies</span><p>The vault checks the 3,309-byte signature itself, against your stored public key.</p></button>
+        <button class="step" role="tab" aria-controls="step-view"><span class="n">4</span><span class="t">The call runs</span><p>With exactly the gas you signed for. The nonce moves on, so the signature can't be reused.</p></button>
+      </div>
+      <div class="step-view" id="step-view" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section id="uses">
+      <div class="head">
+        <h2>Where a post-quantum key pays off</h2>
+        <p>Three ways to use a vault whose owner key isn't ECDSA. Each example comes from the tests run on a Robinhood Chain testnet fork.</p>
+      </div>
+      <div class="use-tabs" role="tablist" aria-label="Use cases">
+        <button class="use-tab" role="tab" aria-controls="use-view">AI agents</button>
+        <button class="use-tab" role="tab" aria-controls="use-view">Long-term holdings</button>
+        <button class="use-tab" role="tab" aria-controls="use-view">Gasless signing</button>
+      </div>
+      <div class="use" id="use-view" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section id="costs">
+      <div class="head">
+        <h2>Costs, measured</h2>
+        <p>Gas from our own Foundry tests with signatures made by @noble/post-quantum, priced at Robinhood Chain mainnet rates: what it would cost there. On testnet, where Qythera runs today, the faucet gives the ETH away.</p>
+      </div>
+      <table>
+        <thead><tr><th>Action</th><th class="num">Gas</th><th class="num">Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Owner action, key registered</td><td class="num">3.78M</td><td class="num">≈ $0.12</td></tr>
+          <tr><td>Owner action, key not registered</td><td class="num">9.29M</td><td class="num">≈ $0.30</td></tr>
+          <tr><td>Register a key (once per key)</td><td class="num">14.11M</td><td class="num">≈ $0.46</td></tr>
+          <tr><td>Rotate the owner key</td><td class="num">4.23M</td><td class="num">≈ $0.14</td></tr>
+          <tr><td>Agent payment within allowance</td><td class="num">67k</td><td class="num">≈ $0.002</td></tr>
+        </tbody>
+      </table>
+      <p class="note">0.0201 gwei and ETH at $1,606 on 4 December 2026. Execution gas only; L1 data fees were zero on mainnet that day and will raise the cost of the 3.3 KB signature when they aren't.</p>
+      <div class="calc">
+        <div class="in">
+          <h3>What does your ETH cover?</h3>
+          <label for="calc-eth">ETH in your gas account</label>
+          <div class="amt"><input id="calc-eth" type="number" min="0" step="0.001" value="0.01" inputmode="decimal"><span>ETH</span></div>
+          <input id="calc-range" type="range" min="0.001" max="0.1" step="0.001" value="0.01" aria-label="ETH in your gas account">
+          <p class="gas" id="calc-gas" aria-live="polite">Gas price: 0.0201 gwei, measured on 4 December 2026.</p>
+        </div>
+        <div class="out">
+          <div><strong id="calc-owner">–</strong><span>owner actions, like a transfer</span></div>
+          <div><strong id="calc-rotate">–</strong><span>key rotations</span></div>
+          <div><strong id="calc-agent">–</strong><span>agent payments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <div class="head">
+        <h2>What Qythera doesn't protect</h2>
+        <p>Worth knowing before you move anything you can't afford to lose.</p>
+      </div>
+      <div class="limits">
+        <div><h3>The chain itself</h3><p>Robinhood Chain's sequencer, bridge and Ethereum still use ECDSA. Qythera secures your account, not the network under it.</p></div>
+        <div><h3>The agent key</h3><p>It is an ordinary key. If it leaks, at most the daily allowance can go until you revoke it.</p></div>
+        <div><h3>A lost owner key</h3><p>There is no recovery contract. Back up the owner seed somewhere other than this device.</p></div>
+        <div><h3>Unaudited code</h3><p>The vault and its ML-DSA verifier have not been audited. Use testnet, or the mainnet beta with at most 0.05 ETH in a vault.</p></div>
+      </div>
+    </section>
+
+    <section id="networks">
+      <div class="head">
+        <h2>Testnet, and a mainnet beta</h2>
+        <p>You pick the network when you create a wallet. Mainnet is a beta: the contracts are not audited, so the wallet keeps it to 0.05 ETH.</p>
+      </div>
+      <table class="nets">
+        <thead><tr><th>What</th><th>Network</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Wallet, vault and ML-DSA-65 verifier</td><td>Testnet · chain 46630</td><td>Live, with free test ETH</td></tr>
+          <tr><td>Vault on mainnet</td><td>Mainnet · chain 4663</td><td>Beta, unaudited: at most 0.05 ETH per vault</td></tr>
+          <tr><td>Cost figures and calculator</td><td>Mainnet · chain 4663</td><td>Reads the live gas price only</td></tr>
+          <tr><td>$QYTH token</td><td>Mainnet · chain 4663</td><td>Proposed, not launched</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pricing">
+      <div class="head">
+        <h2>Pricing</h2>
+        <div class="pside">
+          <p>The wallet and the vault are free. Pro and Team add services we run for you; they aren't open yet.</p>
+          <div class="period" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-period="month">Monthly</button><button type="button" aria-pressed="false" data-period="year">Yearly <span>2 months free</span></button></div>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan now">
+          <h3>Free <span class="chip">Available now</span></h3>
+          <div class="price">$0<small>forever</small></div><p class="bill">No card, no account</p>
+          <p class="for">Everything that ships today. You pay your own gas.</p>
+          <ul>
+            <li>Wallet for Windows, macOS, Linux and the browser</li>
+            <li>ML-DSA-65 vault, verified on-chain</li>
+            <li>Key rotation on the same address</li>
+            <li>Agent allowance for x402 payments</li>
+          </ul>
+          <a class="btn dark" href="#download">Download</a>
+        </article>
+        <article class="plan">
+          <h3>Pro <span class="chip">Coming soon</span></h3>
+          <div class="price" data-month="20">$20<small>/ month</small></div><p class="bill">Billed monthly</p>
+          <p class="for">For people who'd rather not manage gas.</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Hosted relayer that submits your signed actions and pays the gas</li>
+            <li>Alerts when your vault moves funds</li>
+            <li>Email support</li>
+          </ul>
+          <span class="btn light" aria-disabled="true">Coming soon</span>
+        </article>
+        <article class="plan">
+          <h3>Team <span class="chip">Coming soon</span></h3>
+          <div class="price" data-month="100">$100<small>/ month</small></div><p class="bill">Billed monthly</p>
+          <p class="for">For a team that keeps funds behind post-quantum keys.</p>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Several vaults on one plan</li>
+            <li>Shared alerts and activity for the team</li>
+            <li>Priority support</li>
+          </ul>
+          <span class="btn light" aria-disabled="true">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="agent">
+      <div class="head">
+        <h2>An agent in your terminal</h2>
+        <p>Type <code>qythera</code> in a project folder and ask for what you want built or fixed. It reads and edits the files in that folder and runs commands, using the model and key you choose. Files outside the folder are off limits.</p>
+      </div>
+      <div class="agent">
+        <div>
+          <h3>Start free, or bring your key</h3>
+          <table>
+            <thead><tr><th>Provider</th><th>Your key</th><th>Without one</th></tr></thead>
+            <tbody>
+              <tr><td>Anthropic</td><td><code>ANTHROPIC_API_KEY</code></td><td>Shared key</td></tr>
+              <tr><td>Google Gemini</td><td><code>GEMINI_API_KEY</code></td><td>Needs your key</td></tr>
+              <tr><td>NVIDIA</td><td><code>NVIDIA_API_KEY</code></td><td>Shared key</td></tr>
+              <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>Needs your key</td></tr>
+              <tr><td>OpenRouter</td><td><code>OPENROUTER_API_KEY</code></td><td>Needs your key</td></tr>
+              <tr><td>Ollama, on your computer</td><td>None</td><td>Free, local</td></tr>
+              <tr><td>Your own server (LM Studio, llama.cpp, vLLM)</td><td>Optional</td><td>Your server</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Without a key, Anthropic and NVIDIA run on Qythera's shared key, through our server: free, 20 requests per person and 200 for everyone per day, default model only, and output capped at 8,192 tokens per reply. With your own key there's no limit from us: requests go straight to your provider, you pay them directly, and the model list comes live from them. Set a fallback model for when the main one is overloaded, rate limited or out of credit.</p>
+        </div>
+        <div>
+          <h3>You approve every change</h3>
+          <ul>
+            <li>Every command asks first, always.</li>
+            <li>File changes show a diff and ask, unless you turn on <code>/auto on</code>.</li>
+            <li>Ctrl+C stops the current step and keeps the conversation.</li>
+          </ul>
+          <h3>A real first run, with no key set</h3>
+<pre class="term">› /providers
+  anthropic   Anthropic                          shared key (claude-opus-5-5 only, limited per day); yours: /key anthropic &lt;key&gt;
+  gemini      Google Gemini                      no key: /key gemini &lt;key&gt; or set GEMINI_API_KEY
+  nvidia      NVIDIA                             shared key (nvidia/nemotron-3.5-super-vl-120b-a12b only, limited per day); yours: /key nvidia &lt;key&gt;
+  openai      OpenAI                             no key: /key openai &lt;key&gt; or set OPENAI_API_KEY
+  openrouter  OpenRouter                         no key: /key openrouter &lt;key&gt; or set OPENROUTER_API_KEY
+  ollama      Ollama (on this computer)          no key needed
+  custom      Custom (OpenAI-compatible server)  no server set: /providers custom &lt;url&gt;
+› /model ollama
+Ollama isn't running at http://localhost:11434. Start it with: ollama serve</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="head">
+        <h2>Get Qythera</h2>
+        <p>The wallet is one file that runs in your browser. It makes your ML-DSA-65 key, keeps it encrypted on this computer and talks only to Robinhood Chain, testnet or mainnet, whichever you pick. The agent is one program for your terminal; the install command below sets up both.</p>
+      </div>
+      <div class="dl">
+        <article data-os="mac">
+          <h3>macOS <span class="chip">Your system</span></h3>
+          <span class="file">qythera-macos.dmg</span><span class="size">1.7 MB disk image</span>
+          <span class="req">Any Mac with Chrome. Not yet tried on a real Mac.</span>
+          <p>Open the disk image, drag Qythera.html to Documents, then open it in Chrome.</p>
+          <a class="btn light" href="https://qythera.xyz/release/qythera-macos.dmg" target="_blank" rel="noopener">Download for macOS</a>
+          <span class="sum">SHA-256 9337d7030ab19ef779d0de90ab6ccf05cdafe0a4ccb49dd46587106b0cb0c834</span>
+        </article>
+        <article data-os="win">
+          <h3>Windows <span class="chip">Your system</span></h3>
+          <span class="file">qythera-windows.zip</span><span class="size">179 KB zip</span>
+          <span class="req">Windows 10 or 11 with Chrome or Edge. Tested on Windows 10.</span>
+          <p>Unzip it, then open Qythera.html in Chrome or Edge.</p>
+          <a class="btn light" href="https://qythera.xyz/release/qythera-windows.zip" target="_blank" rel="noopener">Download for Windows</a>
+          <span class="sum">SHA-256 fef0783df2a436430ff36036f3ba5c7f6fa488e2e3ca9a7a2e65250125f2f108</span>
+        </article>
+        <article data-os="linux">
+          <h3>Linux <span class="chip">Your system</span></h3>
+          <span class="file">qythera-linux.tar.gz</span><span class="size">179 KB tarball</span>
+          <span class="req">Any distribution with Chrome or Chromium. Not yet tried on a real Linux machine.</span>
+          <p>Extract it with tar xzf, then open Qythera.html in Chrome or Chromium.</p>
+          <a class="btn light" href="https://qythera.xyz/release/qythera-linux.tar.gz" target="_blank" rel="noopener">Download for Linux</a>
+          <span class="sum">SHA-256 1cb2bc0b93d75dcc55d2b6fa1dab0bb34ab6e09047b741cfb9926254c544b66a</span>
+        </article>
+      </div>
+      <div class="agentdl">
+        <h3>The agent, one file per system</h3>
+        <table class="files">
+          <thead><tr><th>System</th><th>File</th><th>Tested</th><th class="num">Size</th><th>SHA-256</th></tr></thead>
+          <tbody>
+          <tr><td>Windows x64</td><td><a href="https://qythera.xyz/release/qythera-agent-windows-x64.exe" target="_blank" rel="noopener">qythera-agent-windows-x64.exe</a></td><td>Tested on Windows 10</td><td class="num">117 MB</td><td class="sum">28c53a6c1c4a57f99707681cab41f43509657cf505e915f5284027a70887e099</td></tr>
+          <tr><td>macOS, Apple silicon</td><td><a href="https://qythera.xyz/release/qythera-agent-macos-arm64" target="_blank" rel="noopener">qythera-agent-macos-arm64</a></td><td>Not yet tested on a Mac</td><td class="num">91 MB</td><td class="sum">d268935c7b94c831e8fed260062f0529da5494c7582368096e3da46588f8be2e</td></tr>
+          <tr><td>macOS, Intel</td><td><a href="https://qythera.xyz/release/qythera-agent-macos-x64" target="_blank" rel="noopener">qythera-agent-macos-x64</a></td><td>Not yet tested on a Mac</td><td class="num">100 MB</td><td class="sum">42e44980098733c91e712fd5cb5b946d93307f0dfcd6f4c7185f067f58b819f7</td></tr>
+          <tr><td>Linux x64</td><td><a href="https://qythera.xyz/release/qythera-agent-linux-x64" target="_blank" rel="noopener">qythera-agent-linux-x64</a></td><td>Tested on Ubuntu 20.04</td><td class="num">111 MB</td><td class="sum">1e6c0cc5257e133c014a649a660f15aa97a3ad4c1c66ee92a9d0783c6484a9bb</td></tr>
+          <tr><td>Linux arm64</td><td><a href="https://qythera.xyz/release/qythera-agent-linux-arm64" target="_blank" rel="noopener">qythera-agent-linux-arm64</a></td><td>Not yet tested</td><td class="num">111 MB</td><td class="sum">fa39541fc058d46504f9d1bc0cb5f8ec826d0c46f53abd9fd6d25796869abdd0</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The terminal install below is the easy way: it puts the agent on your PATH as <code>qythera</code> and checks every file against SHA256SUMS. After a direct download on macOS or Linux, run <code>chmod +x</code> on the file first.</p>
+      </div>
+      <p class="note">Downloads open from qythera.xyz. The same wallet in every download. Tested in Chrome and Edge on Windows; not yet tried in Safari, in Firefox, or on a real Mac or Linux machine.</p>
+    </section>
+
+    <section id="faq">
+      <div class="head">
+        <h2>Before you install</h2>
+        <p>Short answers about keys, costs and what's tested.
+        </p>
+      </div>
+      <div class="faq">
+        <details><summary>Do I need an account?</summary>
+          <p>No. The wallet is one HTML file that runs in your browser and makes your keys on your computer. The agent starts on Qythera's shared key, limited per day, or uses your own key from the model provider you pick. There's nothing to sign up for with Qythera.</p></details>
+        <details><summary>Which models can the agent use?</summary>
+          <p>Any model your key can reach at Anthropic, Google Gemini, NVIDIA, OpenAI or OpenRouter, models you run with Ollama, or any OpenAI-compatible server. The list comes live from the provider. With no key, Anthropic and NVIDIA run their default model on Qythera's shared key, 20 requests per person per day. Models that can't call tools can still chat, but can't read or change files.</p></details>
+        <details><summary>Where are my keys kept?</summary>
+          <p>In your browser's storage on this computer, encrypted with your password (scrypt and AES-256-GCM), and in the backup file the wallet asks you to save. The wallet talks only to the Robinhood Chain RPC of the network you picked; we never receive your keys.</p></details>
+        <details><summary>What if I forget my password or lose this computer?</summary>
+          <p>Nobody can reset the password. Your backup file and its password restore the wallet on any computer. Without both, the vault's funds can't be recovered: there is no guardian or recovery contract.</p></details>
+        <details><summary>Which network does it use?</summary>
+          <p>Robinhood Chain Testnet (chain 46630), and Robinhood Chain mainnet (chain 4663) as a beta. The vault and its verifier are not audited, so on mainnet the wallet warns above 0.05 ETH in a vault and caps an agent allowance at 0.05 ETH a day. The cap lives in the wallet, not in the contract.</p></details>
+        <details><summary>What does it cost?</summary>
+          <p>The wallet is free. Creating your vault costs about 0.002 ETH on testnet, which the faucet gives away. On mainnet there is no shared verifier yet, so creating a vault also deploys your own (about 22.5M gas). After that, each owner action uses about 3.8M gas, around $0.12 at Robinhood Chain mainnet prices on 4 December 2026.</p></details>
+        <details><summary>Why is there a separate gas account?</summary>
+          <p>Your vault's owner key is ML-DSA-65, and the chain only accepts fees from ordinary ECDSA accounts. The gas account pays fees for your signed actions. It can't move vault funds; only your ML-DSA-65 signature can.</p></details>
+        <details><summary>What can an AI agent do with an allowance?</summary>
+          <p>Send one asset from the vault, up to a daily limit, until the end date you set. If its key leaks, at most the daily limit can go each day (up to twice that around midnight UTC) until you revoke it with one owner signature.</p></details>
+        <details><summary>Can I change my owner key?</summary>
+          <p>Yes. Rotate owner key in the wallet installs a new ML-DSA-65 key and keeps the same address, funds and agent allowance; signatures from the old key stop working. Download a new backup afterwards, since older ones hold the old key.</p></details>
+        <details><summary>Which browsers work?</summary>
+          <p>Tested in Chrome and Edge on Windows, opening the file straight from disk. Safari, Firefox and real Mac or Linux machines haven't been tried yet.</p></details>
+        <details><summary>Has it been audited?</summary>
+          <p>No. The vault had an internal review, not an audit. The ML-DSA-65 verifier comes from skalenetwork/mldsa-solidity (MIT) and is unaudited too. Use testnet funds, or at most 0.05 ETH in the mainnet beta.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="close">
+    <h2>Try it on testnet first.</h2>
+    <p>Deploy a vault, sign a transfer with ML-DSA-65 and watch Robinhood Chain verify it.</p>
+    <a class="btn dark" href="#faq">Read the FAQ</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Qythera</a><p>A post-quantum vault on Robinhood Chain: live on testnet, and in an unaudited mainnet beta capped at 0.05 ETH.</p></div>
+    <div><b>Product</b><ul>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#costs">Costs</a></li>
+    </ul></div>
+    <div><b>Learn</b><ul>
+      <li><a href="#faq">FAQ</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap legal"><span>Qythera · beta</span><span>MIT licensed · unaudited</span></div>
+</footer>
+
+<script>
+// Hero: one orchestrated sequence (transfer → signature fills → verified). Replay on demand.
+const stage = document.getElementById('stage');
+const lattice = document.getElementById('lattice');
+const bytes = document.getElementById('bytes');
+const CELLS = 22 * 12;
+// first 33 bytes of the 3,309-byte signature from the fork rehearsal (tx 0xdd31…7700)
+const SIG = 'c0b6aa46c2c9c404af3a7ac4a5ec0e4a46418d611fa6f2f03f4ba8f865ffdf4644';
+lattice.innerHTML = '<i></i>'.repeat(CELLS);
+const cells = [...lattice.children];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers = [];
+
+function fillLattice(done) {
+  const order = cells.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach((idx, k) => {
+    const c = cells[idx];
+    const byte = parseInt(SIG.substr((idx >> 3) * 2, 2), 16);
+    const bit = (byte >> (7 - (idx & 7))) & 1;
+    c.classList.toggle('alt', bit && byte >= 0xE6);
+    if (reduce) { c.classList.toggle('on', bit); return; }
+    timers.push(setTimeout(() => {
+      c.classList.toggle('on', bit);
+      bytes.textContent = `${Math.round((k + 1) / CELLS * 3309).toLocaleString('en-US')} / 3,309 bytes`;
+    }, 1100 + k * 8));
+  });
+  if (reduce) bytes.textContent = '3,309 / 3,309 bytes';
+}
+
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  stage.classList.add('play');
+  const parts = stage.querySelectorAll('[data-at]');
+  parts.forEach(p => p.classList.remove('show'));
+  cells.forEach(c => c.classList.remove('on'));
+  bytes.textContent = '0 / 3,309 bytes';
+  parts.forEach(p => {
+    if (reduce) p.classList.add('show');
+    else timers.push(setTimeout(() => p.classList.add('show'), +p.dataset.at));
+  });
+  fillLattice();
+}
+document.getElementById('replay').addEventListener('click', play);
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .3 }).observe(stage);
+
+// Panes in the tabbed sections draw their frame each time they appear.
+const FRAME = '<span class="ln t"></span><span class="ln r"></span><span class="ln b"></span><span class="ln l"></span>' +
+  '<span class="hd a"></span><span class="hd b"></span><span class="hd c"></span><span class="hd d"></span>';
+const drawn = inner => `<div class="pane drawn">${FRAME}<div class="body">${inner}</div></div>`;
+const chips = (...c) => `<div class="chips">${c.map(x => `<span class="chip">${x}</span>`).join('')}</div>`;
+const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+
+/** Wires a tablist: click or arrow keys select, only the selected tab is in the tab order. */
+function tabset(list, render) {
+  const tabs = [...list.querySelectorAll('[role=tab]')];
+  function select(i, focus) {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    render(i);
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+  list.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    select((tabs.findIndex(t => t.tabIndex === 0) + step + tabs.length) % tabs.length, true);
+  });
+  select(0);
+  return select;
+}
+
+// Access levels: tabs drive the illustration on the right.
+const roleViews = [
+  drawn(`<h4>Owner signature</h4><p>Send 0.001 ETH to 0x7099…79C8</p>${chips('ML-DSA-65', 'deadline 30 min', 'gas 100k')}`),
+  drawn(`<h4>Rotate owner key</h4><p>Key v1 → v2, signed by v1 (covered by the tests)</p>${chips('address unchanged', 'v1 signatures rejected')}`),
+  drawn(`<h4>Agent allowance</h4><p>Up to 0.02 USDG a day, spent on x402 API calls</p>${chips('2 × 0.01 paid', '3rd refused', 'revocable')}`),
+  drawn(`<h4>Relayed by 0xf39F…2266</h4><p>Paid 3.81M gas. Changed nothing.</p>${chips('amount fixed', 'receiver fixed', 'gas fixed')}`),
+];
+const roleView = document.getElementById('role-view');
+tabset(document.querySelector('.role-list'), i => { roleView.innerHTML = roleViews[i]; });
+
+// How it works: each step shows what that step produced in the fork run (tx 0xdd31…7700).
+const stepViews = [
+  drawn(`<h4>Owner signature</h4>${kv([['Action', 'Send 0.001 ETH'], ['To', '<span class="mono">0x7099…79C8</span>'], ['Gas limit', '100,000'], ['Nonce', '0'], ['Valid for', '30 min']])}
+    <p class="sig mono">${SIG.slice(0, 48)}…</p>${chips('3,309 bytes', 'ML-DSA-65')}`),
+  drawn(`<h4>Transaction</h4>${kv([['Sent by', '<span class="mono">0xf39F…2266</span>'], ['To vault', '<span class="mono">0x011c…004C</span>'], ['Gas paid', '3.81M']])}
+    ${chips('sender has no authority', 'signature unchanged')}`),
+  drawn(`<h4>MLDSAVerifier</h4>${kv([['Public key', '1,952 bytes, registered'], ['Signature', '3,309 bytes'], ['Result', 'valid']])}
+    ${chips('checked on-chain', 'no off-chain oracle')}`),
+  drawn(`<h4>Executed</h4>${kv([['Sent', '0.001 ETH'], ['To', '<span class="mono">0x7099…79C8</span>'], ['Nonce', '0 → 1'], ['Tx', '<span class="mono">0xdd31…7700</span>']])}
+    ${chips('testnet fork', 'signature spent')}`),
+];
+const stepView = document.getElementById('step-view');
+tabset(document.querySelector('.steps'), i => { stepView.innerHTML = stepViews[i]; });
+
+// Use cases: copy on the left, what it looked like in the tests on the right.
+const uses = [
+  { h: 'Give your AI agent a budget, not your keys.',
+    p: 'The agent gets its own key with a daily cap. It pays for x402 APIs by itself and never sees the owner key.',
+    li: ['About 67k gas per payment', 'The cap resets every day', 'One owner signature revokes it'],
+    art: drawn(`<h4>x402 calls from the agent</h4>${kv([['GET /quote', 'paid 0.01 USDG'], ['GET /quote', 'paid 0.01 USDG'], ['GET /quote', 'refused, daily cap']])}
+      ${chips('cap 0.02 USDG a day', 'end-to-end test')}`) },
+  { h: 'Keep savings behind a key built for the next decades.',
+    p: 'The owner key is ML-DSA-65, designed to resist quantum attacks. Rotate to a fresh key whenever you like; the address, deposits and approvals stay put.',
+    li: ['NIST level 3 (FIPS 204)', 'Rotation keeps the same address', 'Every action carries a deadline'],
+    art: drawn(`<h4>Vault</h4>${kv([['Address', '<span class="mono">0x011c…004C</span>'], ['Owner key', 'ML-DSA-65'], ['Public key', '1,952 bytes'], ['Network', 'testnet fork']])}
+      ${chips('rotate without moving funds')}`) },
+  { h: 'Sign on a device that holds no ETH.',
+    p: 'Anyone can submit your signed action and pay its gas. Nobody along the way can change what you signed.',
+    li: ['Relayers can’t change the amount, receiver or gas', 'A failed call reverts; the signature stays valid until its deadline', 'The Qythera wallet pays fees from a separate gas account'],
+    art: drawn(`<h4>Signed here, sent by someone else</h4>${kv([['Signer', 'ML-DSA-65 key'], ['Sent by', '<span class="mono">0xf39F…2266</span>'], ['Gas', '3.81M, paid by the sender']])}
+      ${chips('amount fixed', 'receiver fixed')}`) },
+];
+const useView = document.getElementById('use-view');
+const selectUse = tabset(document.querySelector('.use-tabs'), i => {
+  const u = uses[i];
+  useView.innerHTML = `<div class="use-copy"><h3>${u.h}</h3><p>${u.p}</p><ul>${u.li.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="use-art">${u.art}</div>`;
+});
+for (const a of document.querySelectorAll('[data-use]')) a.addEventListener('click', () => selectUse(+a.dataset.use));
+
+// Nav menus: hover opens them on desktop; click, Escape and clicking elsewhere work everywhere.
+const menus = [...document.querySelectorAll('.menu>button')];
+const closeMenus = except => menus.forEach(b => b !== except && b.setAttribute('aria-expanded', 'false'));
+menus.forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  closeMenus(b);
+  b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+}));
+document.addEventListener('click', () => closeMenus());
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+// Download: mark the card for the visitor's computer (not on phones).
+const ua = navigator.userAgent, plat = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+const mine = /android|iphone|ipad/i.test(ua) ? null : /mac/.test(plat) ? 'mac' : /win/.test(plat) ? 'win' : /linux|x11/.test(plat) ? 'linux' : null;
+if (mine) {
+  document.querySelector(`.dl [data-os=${mine}]`).classList.add('mine');
+  const hero = document.getElementById('hero-dl'), file = document.querySelector(`.dl [data-os=${mine}] a.btn`);
+  hero.textContent = `Download for ${{ mac: 'macOS', win: 'Windows', linux: 'Linux' }[mine]}`;
+  // The hero button downloads this system's file straight away instead of scrolling to the cards.
+  if (file) { hero.href = file.href; for (const a of ['download', 'target', 'rel']) if (file.hasAttribute(a)) hero.setAttribute(a, file.getAttribute(a)); }
+  // Only this system's install command, with the other one a click away.
+  const other = document.querySelector(`.install [data-for=${mine === 'win' ? 'unix' : 'win'}]`);
+  const all = document.getElementById('cmd-all');
+  if (other && all) {
+    other.hidden = true; all.hidden = false;
+    all.addEventListener('click', () => { other.hidden = false; all.hidden = true; });
+  }
+}
+
+// Pricing: monthly or yearly. Yearly is ten months' price for twelve.
+{
+  const btns = document.querySelectorAll('.period button');
+  const show = period => {
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.period === period));
+    for (const el of document.querySelectorAll('.price[data-month]')) {
+      const m = Number(el.dataset.month), yearly = period === 'year';
+      el.innerHTML = yearly ? `$${(m * 10).toLocaleString('en-US')}<small>/ year</small>` : `$${m}<small>/ month</small>`;
+      el.nextElementSibling.textContent = yearly ? `Billed yearly. $${(m * 2).toLocaleString('en-US')} less than paying monthly.` : 'Billed monthly';
+    }
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.period)));
+}
+
+// Cost calculator: measured gas per action × the live Robinhood Chain mainnet gas price.
+{
+  const GAS = { owner: 3_780_971, rotate: 4_232_858, agent: 66_686 }; // forge tests and the wallet test on a testnet fork
+  let gwei = 0.0201; // measured 4 December 2026; replaced by the live price when the RPC answers
+  const eth = document.getElementById('calc-eth'), range = document.getElementById('calc-range');
+  const draw = () => {
+    const wei = Math.max(0, Number(eth.value) || 0) * 1e18, price = gwei * 1e9;
+    for (const k in GAS) document.getElementById(`calc-${k}`).textContent = Math.floor(wei / (GAS[k] * price)).toLocaleString('en-US');
+  };
+  eth.addEventListener('input', () => { range.value = eth.value; draw(); });
+  range.addEventListener('input', () => { eth.value = range.value; draw(); });
+  draw();
+  fetch('https://rpc.mainnet.chain.robinhood.com', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_gasPrice', params: [] }),
+  }).then(r => r.json()).then(({ result }) => {
+    gwei = Number(BigInt(result)) / 1e9;
+    document.getElementById('calc-gas').textContent = `Gas price: ${gwei.toLocaleString('en-US', { maximumSignificantDigits: 3 })} gwei, live from Robinhood Chain mainnet. Execution gas only.`;
+    draw();
+  }).catch(() => {});
+}
+
+// Install commands point at the server this page came from.
+for (const b of document.querySelectorAll('[data-copy]')) {
+  const code = document.getElementById(b.dataset.copy);
+  code.textContent = code.textContent.replace(' /install', ` ${location.origin}/install`);
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(code.textContent);
+    b.textContent = 'Copied';
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  });
+}
+</script>

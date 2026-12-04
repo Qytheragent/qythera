@@ -1,0 +1,19 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.37"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+# Library uses MCOPY/TSTORE (Cancun); nothing newer, which Arbitrum chains may lack.
+evm_version = "cancun"
+# Tests call our own signer (signer/sign.mjs) to make ML-DSA-65 signatures; nothing else.
+ffi = true
+remappings = [
+  "mldsa/=lib/mldsa/",
+  "pq-verifier-interface/=lib/pqvi/",
+  "@openzeppelin/contracts/=lib/oz/",
+  "forge-std/=lib/forge-std/src/",
+]

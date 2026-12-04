@@ -1,0 +1,271 @@
+<title>Qythera Logo Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each direction is a wide row (big mark | size + context tests | why). Tokens = the live Qythera site. */
+:root{
+  --paper:#F6F2EA; --card:#FBF9F4; --ink:#1B1713; --muted:#6F675D; --rule:#E2DACC; --ember:#D9542A;
+  --tile-dark:#1B1713; --tile-dark-fg:#F6F2EA;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16130F; --card:#1F1B16; --ink:#F1ECE3; --muted:#A99F92; --rule:#332D26; --ember:#E8693F;
+  --tile-dark:#0E0C0A; --tile-dark-fg:#F1ECE3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16130F; --card:#1F1B16; --ink:#F1ECE3; --muted:#A99F92; --rule:#332D26; --ember:#E8693F;
+  --tile-dark:#0E0C0A; --tile-dark-fg:#F1ECE3; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:56px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:64px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.02em}
+h2{font-size:26px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:600}
+p{margin:0;max-width:65ch}
+.lede{color:var(--muted);font-size:18px;margin-top:14px}
+.mono{font-family:var(--mono);font-size:13px;color:var(--muted)}
+a{color:inherit;text-decoration-color:var(--ember);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:2px}
+
+header.top{display:grid;gap:10px}
+.now{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:28px;padding:20px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.now svg{width:72px;height:72px;color:var(--ink)}
+
+section{display:grid;gap:22px}
+.dir{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-top:28px;border-top:1px solid var(--rule)}
+.big{width:200px;height:200px;display:grid;place-items:center;background:var(--card);border:1px solid var(--rule);border-radius:12px;color:var(--ink)}
+.big svg{width:132px;height:132px}
+.body{display:grid;gap:14px;min-width:0}
+.tests{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.t{display:grid;gap:6px;justify-items:center}
+.t .box{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.t .box.dark{background:var(--tile-dark);color:var(--tile-dark-fg);border-color:var(--tile-dark)}
+.t .box.round{border-radius:50%}
+.t .box.ember{background:var(--ember);border-color:var(--ember);color:#FBF9F4}
+.t span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.lock{display:flex;align-items:center;gap:10px;padding:0 16px;height:64px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink)}
+.lock svg{width:28px;height:28px}
+.lock b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.why div{display:grid;gap:4px}
+.why dt{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+.why dd{margin:0}
+
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.refs h3{font-size:16px;margin-bottom:10px}
+.refs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.refs li{display:grid;gap:2px}
+.refs li span{color:var(--muted);font-size:14px}
+.rules{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}
+.note{font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .dir{grid-template-columns:1fr}
+  .big{width:100%;max-width:100%;height:180px}
+  .why,.refs{grid-template-columns:1fr}
+  .now{grid-template-columns:1fr}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Current: three solid cells and one open cell -->
+    <symbol id="m-now" viewBox="0 0 32 32">
+      <g fill="currentColor"><rect x="6" y="6" width="9" height="9" rx="1.5"/><rect x="17" y="6" width="9" height="9" rx="1.5"/><rect x="6" y="17" width="9" height="9" rx="1.5"/></g>
+      <rect x="18" y="18" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- A. Lattice Q: a ring of lattice points, the tail is the one point outside it -->
+    <symbol id="m-lattice" viewBox="0 0 48 48">
+      <g fill="currentColor" opacity=".2">
+        <circle cx="8" cy="8" r="2.6"/><circle cx="40" cy="8" r="2.6"/><circle cx="8" cy="40" r="2.6"/>
+        <circle cx="16" cy="16" r="2.6"/><circle cx="24" cy="16" r="2.6"/><circle cx="32" cy="16" r="2.6"/>
+        <circle cx="16" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/><circle cx="32" cy="24" r="2.6"/>
+        <circle cx="16" cy="32" r="2.6"/><circle cx="24" cy="32" r="2.6"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="16" cy="8" r="3.6"/><circle cx="24" cy="8" r="3.6"/><circle cx="32" cy="8" r="3.6"/>
+        <circle cx="8" cy="16" r="3.6"/><circle cx="40" cy="16" r="3.6"/>
+        <circle cx="8" cy="24" r="3.6"/><circle cx="40" cy="24" r="3.6"/>
+        <circle cx="8" cy="32" r="3.6"/><circle cx="40" cy="32" r="3.6"/>
+        <circle cx="16" cy="40" r="3.6"/><circle cx="24" cy="40" r="3.6"/><circle cx="32" cy="40" r="3.6"/>
+      </g>
+      <path d="M32 32 L41 41" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="41" cy="41" r="4.2" fill="var(--ember)"/>
+    </symbol>
+
+    <!-- B. Rotated cell: the current grid, the fourth cell turned 45 degrees (key rotation, same address) -->
+    <symbol id="m-rotate" viewBox="0 0 32 32">
+      <g fill="currentColor"><rect x="5" y="5" width="10" height="10" rx="1.6"/><rect x="17" y="5" width="10" height="10" rx="1.6"/><rect x="5" y="17" width="10" height="10" rx="1.6"/></g>
+      <rect x="18.2" y="18.2" width="7.6" height="7.6" rx="1.2" fill="var(--ember)" transform="rotate(45 22 22)"/>
+    </symbol>
+
+    <!-- C. Vault aperture: a solid block with a round door; the bolt crosses it and exits as the Q tail -->
+    <symbol id="m-vault" viewBox="0 0 48 48">
+      <path fill="currentColor" fill-rule="evenodd" d="M12 4h24a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8zM24 12a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"/>
+      <circle cx="24" cy="24" r="4" fill="var(--ember)"/>
+      <path d="M27 27 L36.5 36.5" stroke="var(--ember)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- D. Signature trace: a lowercase q drawn as one path through lattice points, ending in a signed point -->
+    <symbol id="m-trace" viewBox="0 0 48 48">
+      <g fill="currentColor" opacity=".2">
+        <circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="24" cy="8" r="1.8"/><circle cx="40" cy="8" r="1.8"/>
+        <circle cx="40" cy="16" r="1.8"/><circle cx="40" cy="24" r="1.8"/><circle cx="40" cy="32" r="1.8"/>
+        <circle cx="8" cy="40" r="1.8"/><circle cx="16" cy="40" r="1.8"/><circle cx="24" cy="40" r="1.8"/><circle cx="40" cy="40" r="1.8"/>
+        <circle cx="24" cy="24" r="1.8"/>
+      </g>
+      <path d="M32 16 H16 L8 24 L16 32 H32 M32 8 V40" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="42" r="4.2" fill="var(--ember)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <header class="top">
+    <p class="mono">Qythera · brand exploration · Dec 2026</p>
+    <h1>Logo directions for Qythera</h1>
+    <p class="lede">Four marks drawn from what the product actually does: ML-DSA-65 is a lattice signature, the vault checks it on-chain, and the owner can rotate the key without changing the address. Each one is tested at favicon size, on dark, and in a round avatar crop.</p>
+    <div class="now">
+      <svg role="img" aria-label="Current Qythera mark"><use href="#m-now"/></svg>
+      <div>
+        <h3>The mark on the site today</h3>
+        <p class="note">Three solid cells and one open cell. It's clean and survives 16 px, but it reads as a generic grid app icon. Nothing ties it to signatures, vaults or the letter Q.</p>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="dirs">
+    <h2 id="dirs">Four directions</h2>
+
+    <article class="dir">
+      <div class="big"><svg role="img" aria-label="Direction A, Lattice Q"><use href="#m-lattice"/></svg></div>
+      <div class="body">
+        <h3>A. Lattice Q</h3>
+        <div class="tests">
+          <div class="t"><div class="box"><svg width="16" height="16"><use href="#m-lattice"/></svg></div><span>16 px</span></div>
+          <div class="t"><div class="box"><svg width="32" height="32"><use href="#m-lattice"/></svg></div><span>32 px</span></div>
+          <div class="t"><div class="box dark"><svg width="40" height="40"><use href="#m-lattice"/></svg></div><span>dark</span></div>
+          <div class="t"><div class="box round dark"><svg width="36" height="36"><use href="#m-lattice"/></svg></div><span>avatar</span></div>
+          <div class="lock"><svg><use href="#m-lattice"/></svg><b>Qythera</b></div>
+        </div>
+        <dl class="why">
+          <div><dt>Idea</dt><dd>A Q made only of lattice points. The tail is the one point that leaves the ring: your key.</dd></div>
+          <div><dt>Why it fits</dt><dd>ML-DSA's security rests on lattice problems. Nobody else in the wallet space draws with points like this.</dd></div>
+          <div><dt>Strength</dt><dd>The most ownable of the four. The dot grid also works as a pattern for the site and the app.</dd></div>
+          <div><dt>Risk</dt><dd>At 16 px the ring becomes a blur. It needs a simplified favicon (fewer, larger dots).</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="dir">
+      <div class="big"><svg role="img" aria-label="Direction B, Rotated cell"><use href="#m-rotate"/></svg></div>
+      <div class="body">
+        <h3>B. Rotated cell</h3>
+        <div class="tests">
+          <div class="t"><div class="box"><svg width="16" height="16"><use href="#m-rotate"/></svg></div><span>16 px</span></div>
+          <div class="t"><div class="box"><svg width="32" height="32"><use href="#m-rotate"/></svg></div><span>32 px</span></div>
+          <div class="t"><div class="box dark"><svg width="40" height="40"><use href="#m-rotate"/></svg></div><span>dark</span></div>
+          <div class="t"><div class="box round dark"><svg width="36" height="36"><use href="#m-rotate"/></svg></div><span>avatar</span></div>
+          <div class="lock"><svg><use href="#m-rotate"/></svg><b>Qythera</b></div>
+        </div>
+        <dl class="why">
+          <div><dt>Idea</dt><dd>The current mark, with the open cell turned 45° and filled in ember. Same grid, one key rotated.</dd></div>
+          <div><dt>Why it fits</dt><dd>Key rotation on the same address is a Qythera feature. The grid stays put while one cell turns.</dd></div>
+          <div><dt>Strength</dt><dd>The smallest step from today. It's sharp at 16 px, and nothing on the site has to change but the icon.</dd></div>
+          <div><dt>Risk</dt><dd>Still a grid of squares, so it can be confused with other app icons. The story needs explaining.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="dir">
+      <div class="big"><svg role="img" aria-label="Direction C, Vault aperture"><use href="#m-vault"/></svg></div>
+      <div class="body">
+        <h3>C. Vault aperture</h3>
+        <div class="tests">
+          <div class="t"><div class="box"><svg width="16" height="16"><use href="#m-vault"/></svg></div><span>16 px</span></div>
+          <div class="t"><div class="box"><svg width="32" height="32"><use href="#m-vault"/></svg></div><span>32 px</span></div>
+          <div class="t"><div class="box dark"><svg width="40" height="40"><use href="#m-vault"/></svg></div><span>dark</span></div>
+          <div class="t"><div class="box round dark"><svg width="36" height="36"><use href="#m-vault"/></svg></div><span>avatar</span></div>
+          <div class="lock"><svg><use href="#m-vault"/></svg><b>Qythera</b></div>
+        </div>
+        <dl class="why">
+          <div><dt>Idea</dt><dd>A solid block with a round door. The ember bolt runs from the center out through the door, and that bolt is the Q's tail.</dd></div>
+          <div><dt>Why it fits</dt><dd>The product is a vault contract. The bolt only moves when the signature checks out.</dd></div>
+          <div><dt>Strength</dt><dd>The boldest silhouette. It reads at every size and as an avatar.</dd></div>
+          <div><dt>Risk</dt><dd>Vault and safe-door marks are common in fintech. It's the least distinctive of the four.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="dir">
+      <div class="big"><svg role="img" aria-label="Direction D, Signature trace"><use href="#m-trace"/></svg></div>
+      <div class="body">
+        <h3>D. Signature trace</h3>
+        <div class="tests">
+          <div class="t"><div class="box"><svg width="16" height="16"><use href="#m-trace"/></svg></div><span>16 px</span></div>
+          <div class="t"><div class="box"><svg width="32" height="32"><use href="#m-trace"/></svg></div><span>32 px</span></div>
+          <div class="t"><div class="box dark"><svg width="40" height="40"><use href="#m-trace"/></svg></div><span>dark</span></div>
+          <div class="t"><div class="box round ember"><svg width="36" height="36"><use href="#m-trace"/></svg></div><span>avatar</span></div>
+          <div class="lock"><svg><use href="#m-trace"/></svg><b>Qythera</b></div>
+        </div>
+        <dl class="why">
+          <div><dt>Idea</dt><dd>A lowercase q drawn as one stroke through lattice points, the way a signature is computed. It ends in an ember point: the signed result.</dd></div>
+          <div><dt>Why it fits</dt><dd>It links the two parts of the product, signing (the wallet) and the terminal, where a q also works as a prompt glyph.</dd></div>
+          <div><dt>Strength</dt><dd>It doubles as a letterform, so the wordmark can use it as its own q.</dd></div>
+          <div><dt>Risk</dt><dd>Thin strokes. At 16 px the background dots have to go, and only the q and the point stay.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="refs">
+    <h2 id="refs">References worth opening</h2>
+    <p class="note">Links only, to look at for direction, not to copy. The notes say what each project page describes. I haven't reviewed the actual artwork behind each link.</p>
+    <div class="refs">
+      <div>
+        <h3>Lattice and post-quantum</h3>
+        <ul>
+          <li><a href="https://contra.com/community/E46jhb1v-quantum-resistant-encryption-design-lattice-brand-strategy">LATTICE brand strategy</a><span>A brand case study for quantum-resistant encryption. Closest in concept to direction A.</span></li>
+          <li><a href="https://contra.com/p/RMN3NL7Z-ciphergraph-brand-identity-and-data-visualization">Ciphergraph</a><span>A hardware wallet concept built from real data instead of crypto clichés.</span></li>
+          <li><a href="https://docs.gridplus.io/resources/gridplus-brand-assets">GridPlus brand assets</a><span>Maker of the Lattice1 wallet. A good model for a full brand manual.</span></li>
+          <li><a href="https://www.cryptonext-security.com/?p=4004">CryptoNext rebrand</a><span>How a PQC company presents itself after a rebrand.</span></li>
+          <li><a href="https://pqshield.com/page/5/?page_id=26">PQShield</a><span>A PQC company. The category baseline to stand apart from.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Vault marks</h3>
+        <ul>
+          <li><a href="https://contra.com/p/vLsAk2E2-vaultec-network">Vaultec Network</a><span>An abstract mark of layered geometric shapes for protection and modularity.</span></li>
+          <li><a href="https://contra.com/p/MUsXvPAL-vaultr-building-a-modern-financial-brand-from-the-ground-up">Vaultr</a><span>Two opposing arrows inside a square. A simple geometric vault.</span></li>
+          <li><a href="https://issuu.com/armondah/docs/brand_identity_the_vault">The Vault</a><span>Circles, anchor points and technical lines from vault mechanisms. Close to direction C.</span></li>
+          <li><a href="https://contra.com/p/omklP3LR-vaulta-brand-identity-for-a-fintech-wealth-platform">Vaulta</a><span>A wordmark-led system with a monogram and icon lockups.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Crypto logo guides</h3>
+        <ul>
+          <li><a href="https://madegooddesigns.com/?p=5698">Made Good Designs</a><span>A token mark has to work tiny, cropped to a circle, and on dark and light.</span></li>
+          <li><a href="https://ebaqdesign.com/blog/crypto-logos">30 Best Crypto Logos (Ebaq, 2026)</a><span>The most recent roundup in the results.</span></li>
+          <li><a href="https://www.webstacks.com/blog/blockchain-logo-design">Webstacks: blockchain logo design</a><span>Includes why Grayscale's restrained mark works.</span></li>
+          <li><a href="https://clay.global/blog/blockchain-logo">Clay: blockchain logo</a><span>Keep icons on one grid, one stroke weight and one corner radius.</span></li>
+          <li><a href="https://99designs.com/inspiration/logos/wallet">99designs wallet logos</a><span>A broad gallery to see what's common and avoid it.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="brief">
+    <h2 id="brief">Rules for the final mark</h2>
+    <ol class="rules">
+      <li>Readable at 16 px in a browser tab. Each direction above is shown at that size.</li>
+      <li>Survives a round crop, for X, GitHub and token-list avatars.</li>
+      <li>Works in one color (ink on paper, paper on ink). Ember is only an accent and is never needed to read the mark.</li>
+      <li>One grid, one stroke weight, one corner radius across the mark, favicon and app icon.</li>
+      <li>No lock icons, shields, padlocks or circuit boards. Every security brand already uses them.</li>
+    </ol>
+  </section>
+</main>

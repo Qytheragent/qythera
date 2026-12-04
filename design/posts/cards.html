@@ -1,0 +1,365 @@
+<!doctype html><meta charset="utf-8">
+<!-- Post images for X, 1600x900. One card per ?card=name; render-cards.py screenshots each. ?ca=0x... fills the launch card. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="src/signature.js"></script>
+<style>
+:root{--ink:#1B1713;--paper:#F6F2EA;--card:#FBF9F4;--ember:#D9542A;--ember2:#A93D19;--rule:#E2DACC;--muted:#6F675D;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{margin:0;box-sizing:border-box}
+html,body{width:1600px;height:900px;overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.card{display:none;position:absolute;inset:0;overflow:hidden}
+.card.on{display:block}
+.brand{position:absolute;left:72px;bottom:56px;display:flex;align-items:center;gap:12px;font:600 26px var(--sans);letter-spacing:-.01em}
+.brand img{width:40px;height:40px}
+.url{position:absolute;right:72px;bottom:62px;font:500 22px var(--mono)}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:.98}
+.mono{font-family:var(--mono)}
+
+/* 1 quantum: ink, graph paper */
+#quantum{background:var(--ink);color:var(--paper);
+  background-image:linear-gradient(rgba(246,242,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,234,.05) 1px,transparent 1px);background-size:48px 48px}
+#quantum .big{position:absolute;left:72px;top:110px}
+#quantum .big div{font:600 190px/0.95 var(--sans);letter-spacing:-.05em}
+#quantum .old{color:rgba(246,242,234,.35);position:relative;display:inline-block}
+#quantum .old::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:16px;background:var(--ember);transform:rotate(-4deg)}
+#quantum .new{color:var(--paper)}
+#quantum .side{position:absolute;right:72px;top:130px;width:430px;font-size:27px;line-height:1.4;color:#D8CEBF}
+#quantum .side b{color:var(--paper);font-weight:600}
+#quantum .side p+p{margin-top:22px}
+
+/* 2 signature texture: paper covered in the real signature */
+#signature{background:var(--paper)}
+#signature .hex{position:absolute;inset:-6px;font:500 13.4px/17px var(--mono);color:rgba(27,23,19,.16);word-break:break-all;letter-spacing:.02em}
+#signature .hex i{font-style:normal;color:rgba(217,84,42,.55)}
+#signature .box{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:900px;padding:54px 60px;background:var(--card);border:1px solid var(--rule);border-radius:22px;box-shadow:0 40px 90px -40px rgba(60,30,10,.45);text-align:center}
+#signature h2{font-size:74px}
+#signature .box p{margin-top:20px;font-size:27px;color:var(--muted);line-height:1.4}
+#signature .box .msg{margin-top:26px;font:500 18px var(--mono);color:var(--ink);background:var(--paper);border-radius:10px;padding:12px 16px}
+#signature .brand{color:var(--ink);background:var(--card);padding:10px 16px 10px 12px;border-radius:12px;bottom:44px}
+
+/* 3 costs: bar chart on white */
+#costs{background:#FFFDF9;color:var(--ink)}
+#costs h2{position:absolute;left:72px;top:72px;font-size:64px;max-width:900px}
+#costs .bars{position:absolute;left:72px;right:72px;top:290px;display:grid;gap:22px}
+#costs .row{display:grid;grid-template-columns:330px 1fr 250px;align-items:center;gap:24px;font-size:25px}
+#costs .row span:first-child{font-weight:500}
+#costs .track{height:38px;background:#F1EBE0;border-radius:8px;overflow:hidden}
+#costs .bar{height:100%;background:var(--ink);border-radius:8px;min-width:8px}
+#costs .row.hi .bar{background:var(--ember)}
+#costs .val{font:500 22px var(--mono);text-align:right}.val b{font-family:var(--sans);font-weight:600;font-size:27px;margin-left:10px}
+#costs .foot{position:absolute;left:72px;bottom:120px;font-size:19px;color:var(--muted)}
+#costs .brand{color:var(--ink)}#costs .url{color:var(--muted)}
+
+/* 4 agent: ember gradient, terminal window */
+#agent{background:radial-gradient(120% 140% at 0% 0%,#E9733F 0%,var(--ember) 40%,var(--ember2) 100%);color:#FFF6EE}
+#agent h2{position:absolute;left:72px;top:96px;width:520px;font-size:74px}
+#agent .sub{position:absolute;left:72px;top:340px;width:500px;font-size:26px;line-height:1.4;color:#FFE3D4}
+#agent .term{position:absolute;right:64px;top:70px;width:880px;height:700px;background:#14110F;border-radius:18px;box-shadow:0 50px 100px -30px rgba(40,10,0,.6);overflow:hidden}
+#agent .bar{height:46px;background:#221D1A;display:flex;align-items:center;gap:9px;padding:0 18px}
+#agent .bar i{width:13px;height:13px;border-radius:50%;background:#4A413A}
+#agent .bar span{margin-left:12px;font:500 15px var(--mono);color:#8F857A}
+#agent pre{padding:22px 26px;font:400 18.5px/1.55 var(--mono);color:#E9E1D6;white-space:pre-wrap}
+#agent .p{color:#F08A5D}.g{color:#8FD18A}.d{color:#8F857A}.q{color:#F3C969}
+#agent .brand{color:#FFF6EE}
+
+/* 5 allowance: paper diagram */
+#allowance{background:var(--paper);color:var(--ink)}
+#allowance h2{position:absolute;left:72px;top:72px;font-size:68px;max-width:1100px}
+#allowance .flow{position:absolute;left:72px;right:72px;top:330px;display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;align-items:center}
+#allowance .node{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:30px 30px;min-height:250px}
+#allowance .node.k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#allowance .node.a{border:2px dashed var(--ember)}
+#allowance .node small{font:600 15px var(--mono);color:var(--ember);letter-spacing:.04em}
+#allowance .node h3{font-size:36px;font-weight:600;letter-spacing:-.02em;margin:12px 0 14px}
+#allowance .node p{font-size:21px;line-height:1.45;color:inherit;opacity:.8}
+#allowance .arrow{height:3px;background:var(--ink);position:relative;margin:0 10px}
+#allowance .arrow::after{content:"";position:absolute;right:-2px;top:-8px;border:9px solid transparent;border-left:14px solid var(--ink)}
+#allowance .note{position:absolute;left:72px;bottom:130px;font-size:25px;color:var(--muted)}
+#allowance .brand{color:var(--ink)}#allowance .url{color:var(--muted)}
+
+/* 6 code: dark editor */
+#code{background:#0E0C0A;color:#E9E1D6}
+#code .ed{position:absolute;left:64px;top:64px;width:930px;height:772px;background:#171412;border:1px solid #2A2420;border-radius:16px;overflow:hidden}
+#code .tab{height:44px;border-bottom:1px solid #2A2420;display:flex;align-items:center;padding:0 20px;font:500 15px var(--mono);color:#A99F92}
+#code pre{padding:18px 0;font:400 17px/1.62 var(--mono);counter-reset:l}
+#code pre span.l{display:block;padding-left:66px;position:relative}
+#code pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:46px;text-align:right;color:#4E453E}
+.kw{color:#F08A5D}.ty{color:#8FB8E0}.fn{color:#F3C969}.cm{color:#7C7268}.st{color:#8FD18A}
+#code .right{position:absolute;left:1050px;right:64px;top:110px}
+#code h2{font-size:66px}
+#code .right p{margin-top:28px;font-size:25px;line-height:1.45;color:#CFC5B6}
+#code .chips{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+#code .chips span{font:500 19px var(--mono);border:1px solid #3A322C;border-radius:10px;padding:10px 14px}
+#code .brand{left:1050px;color:#E9E1D6}
+
+/* 7 try: real screenshot in a browser frame */
+#try{background:linear-gradient(160deg,#F6F2EA 0%,#EFD9C4 100%);color:var(--ink)}
+#try h2{position:absolute;left:72px;top:110px;width:560px;font-size:70px}
+#try p.sub{position:absolute;left:72px;top:400px;width:500px;font-size:26px;line-height:1.45;color:var(--muted)}
+#try .win{position:absolute;left:680px;top:90px;width:1000px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 110px -40px rgba(80,40,10,.55);transform:rotate(-2deg)}
+#try .chrome{height:44px;background:#EDE6DA;display:flex;align-items:center;gap:8px;padding:0 16px}
+#try .chrome i{width:12px;height:12px;border-radius:50%;background:#CFC4B3}
+#try .chrome span{margin-left:16px;padding:5px 16px;background:#fff;border-radius:8px;font:500 15px var(--mono);color:var(--muted)}
+#try .win img{display:block;width:100%}
+#try .brand{color:var(--ink)}
+#try .url{left:72px;right:auto;top:520px;bottom:auto;color:var(--ember);font-size:28px}
+
+/* 8 tokenomics: solid ember */
+#tokenomics{background:var(--ember);color:#FFF6EE}
+#tokenomics .tag{position:absolute;left:72px;top:72px;font:600 20px var(--mono);border:2px solid #FFF6EE;border-radius:999px;padding:6px 16px}
+#tokenomics h2{position:absolute;left:72px;top:140px;font-size:150px}
+#tokenomics .cols{position:absolute;left:72px;right:72px;top:390px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#tokenomics .cols div{border-top:3px solid #FFF6EE;padding-top:22px}
+#tokenomics .cols b{display:block;font-size:88px;font-weight:600;letter-spacing:-.04em;line-height:1}
+#tokenomics .cols p{margin-top:14px;font-size:25px;line-height:1.35;color:#FFE3D4}
+#tokenomics .foot{position:absolute;left:72px;bottom:130px;font-size:24px;font-weight:500}
+#tokenomics .brand,#tokenomics .url{color:#FFF6EE}
+
+/* 9 no CA yet: notice */
+#noca{background:var(--paper);color:var(--ink)}
+#noca .frame{position:absolute;inset:40px;border:6px solid var(--ember);border-radius:28px}
+#noca .tag{position:absolute;left:110px;top:110px;font:600 22px var(--mono);color:var(--ember)}
+#noca h2{position:absolute;left:104px;top:170px;font-size:210px}
+#noca p{position:absolute;left:110px;top:420px;width:1150px;font-size:36px;line-height:1.35}
+#noca p b{color:var(--ember)}
+#noca .brand{left:110px;bottom:100px}
+
+/* 10 install: ink with command pills */
+#install{background:#100E0C;color:var(--paper);background-image:radial-gradient(70% 90% at 100% 100%,rgba(217,84,42,.35),transparent 60%)}
+#install h2{position:absolute;left:72px;top:96px;font-size:110px}
+#install .sub{position:absolute;left:72px;top:250px;font-size:28px;color:#CFC5B6}
+#install .cmds{position:absolute;left:72px;right:72px;top:360px;display:grid;gap:26px}
+#install .cmd span{display:block;font:600 18px var(--mono);color:#F08A5D;margin-bottom:10px}
+#install .cmd code{display:block;font:500 34px var(--mono);background:#1E1A17;border:1px solid #3A322C;border-radius:14px;padding:22px 26px}
+#install .brand{color:var(--paper)}
+
+/* 11 live: after launch, needs ?ca= */
+#live{background:linear-gradient(90deg,var(--ember) 0 50%,var(--ink) 50% 100%);color:#FFF6EE}
+#live h2{position:absolute;left:72px;top:110px;font-size:140px;width:700px}
+#live .tile{position:absolute;right:250px;top:150px;width:300px;height:300px}
+#live .ca{position:absolute;left:72px;right:72px;top:520px;background:#FFF6EE;color:var(--ink);border-radius:18px;padding:26px 30px;display:flex;align-items:center;gap:24px}
+#live .ca span{font:600 22px var(--mono);color:var(--ember)}
+#live .ca b{font:600 38px var(--mono);letter-spacing:-.01em;word-break:break-all}
+#live .only{position:absolute;left:72px;top:680px;font-size:25px}
+#live .brand{color:#FFF6EE}
+
+/* 12 verify: after launch steps */
+#verify{background:var(--card);color:var(--ink)}
+#verify h2{position:absolute;left:72px;top:80px;font-size:80px}
+#verify .steps{position:absolute;left:72px;right:72px;top:260px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+#verify .steps div{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:30px;min-height:330px}
+#verify .steps b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:28px}
+#verify .steps h3{margin:26px 0 12px;font-size:34px;letter-spacing:-.02em}
+#verify .steps p{font-size:23px;line-height:1.4;color:var(--muted)}
+#verify .warn{position:absolute;left:72px;bottom:130px;font-size:26px;font-weight:600;color:var(--ember)}
+#verify .brand{color:var(--ink)}#verify .url{color:var(--muted)}
+
+/* 11 github: ink graph paper, repo page about to open */
+#github{background:var(--ink);color:var(--paper);
+  background-image:linear-gradient(rgba(246,242,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,234,.05) 1px,transparent 1px);background-size:48px 48px}
+#github .left{position:absolute;left:72px;top:96px;width:620px}
+#github .tag{font:600 20px var(--mono);color:var(--ember);letter-spacing:.12em}
+#github h2{margin-top:26px;font-size:92px}
+#github .left p{margin-top:30px;font-size:27px;line-height:1.42;color:#D8CEBF}
+#github .left p b{color:var(--paper);font-weight:600}
+#github .repo{position:absolute;left:770px;top:96px;width:758px;background:#171412;border:1px solid #2E2722;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}
+#github .head{display:flex;align-items:center;gap:14px;padding:24px 28px;border-bottom:1px solid #2E2722;font:500 24px var(--mono)}
+#github .head .own{color:#A99F92}#github .head b{font-weight:600;color:var(--paper)}
+#github .pill{margin-left:auto;font:500 15px var(--mono);color:var(--ember);border:1px solid rgba(217,84,42,.6);border-radius:999px;padding:5px 12px}
+#github .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:6px;padding:15px 28px;border-bottom:1px solid #241F1B;font:400 19px var(--mono);color:#E9E1D6}
+#github .row:last-child{border-bottom:0}
+#github .row i{width:18px;height:15px;border-radius:3px;background:#5F5348;display:block}
+#github .row i.f{width:14px;height:18px;background:none;border:2px solid #5F5348;border-radius:2px}
+#github .row em{font-style:normal;color:#6F655B;font-size:16px}
+#github .row .lock{font-size:15px;color:#4E453E;letter-spacing:.05em}
+#github .url{color:#A99F92}#github .brand{color:var(--paper)}
+</style>
+
+<section class="card" id="quantum">
+  <div class="big"><div><span class="old">ECDSA</span></div><div class="new">ML-DSA-65</div></div>
+  <div class="side">
+    <p><b>Every wallet that has sent a transaction</b> has its public key on chain.</p>
+    <p>A large enough quantum computer turns that key into yours. ML-DSA-65 is NIST's answer (FIPS 204).</p>
+    <p>Qythera's vault accepts nothing else.</p>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div><div class="url" style="color:#CFC5B6">qythera.xyz</div>
+</section>
+
+<section class="card" id="signature">
+  <div class="hex" id="hex"></div>
+  <div class="box">
+    <h2>This is one post-quantum signature.</h2>
+    <p>ML-DSA-65, 3,309 bytes. The vault contract checks every one of them on chain, for about $0.12.</p>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="costs">
+  <h2>What a post-quantum signature costs on chain</h2>
+  <div class="bars" id="bars"></div>
+  <p class="foot">Execution gas from our Foundry tests, priced at Robinhood Chain mainnet: 0.0201 gwei, ETH $1,606, measured 4 Dec 2026.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div><div class="url">qythera.xyz</div>
+</section>
+
+<section class="card" id="agent">
+  <h2>An AI agent that asks first.</h2>
+  <p class="sub">Every command asks. Every edit shows a diff. Any model: Claude, Gemini, NVIDIA, OpenAI, OpenRouter, Ollama.</p>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>qythera · demo</span></div>
+<pre><span class="d">PS C:\Users\you\demo&gt;</span> qythera "Create primes.py that prints the first 10 prime numbers, then run it and tell me the output."
+
+<span class="p">● write_file</span> primes.py
+<span class="d">--- primes.py
++++ primes.py</span>
+<span class="g">+def is_prime(n):
++    if n &lt; 2:
++        return False
++    for i in range(2, int(n ** 0.5) + 1):
++        if n % i == 0:
++            return False
++    return True</span>
+<span class="q">Apply this change? [y]es / [n]o / [a]lways</span> y
+  <span class="g">✓ done</span>
+<span class="p">● run_command</span> python primes.py
+<span class="q">Run this command? [y]es / [n]o</span> y
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</pre></div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="allowance">
+  <h2>Your AI agent gets an allowance. Not your keys.</h2>
+  <div class="flow">
+    <div class="node k"><small>OWNER KEY</small><h3>ML-DSA-65</h3><p>Moves any amount, changes settings, revokes the agent. Only you hold it.</p></div>
+    <div class="arrow"></div>
+    <div class="node"><small>YOUR VAULT</small><h3>On Robinhood Chain</h3><p>Checks every owner signature itself. Same address when you rotate keys.</p></div>
+    <div class="arrow"></div>
+    <div class="node a"><small>AGENT KEY</small><h3>Capped</h3><p>One asset. A daily limit. An end date. Revocable with one signature.</p></div>
+  </div>
+  <p class="note">If the agent key leaks, the most anyone gets is one day's cap.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div><div class="url">qythera.xyz</div>
+</section>
+
+<section class="card" id="code">
+  <div class="ed"><div class="tab">src/QVault.sol</div>
+<pre id="sol"></pre></div>
+  <div class="right">
+    <h2>Read the code that holds your funds.</h2>
+    <p>This is the whole check: one post-quantum signature, verified on chain, before anything moves.</p>
+    <div class="chips"><span>MIT licensed</span><span>20 Foundry tests</span><span>github.com/Qytheragent/qythera</span></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="try">
+  <h2>Sign something with ML-DSA-65. Right now.</h2>
+  <p class="sub">Make a key, sign, flip one bit and watch it fail. It all runs in your browser; nothing is sent anywhere.</p>
+  <div class="url">qythera.xyz/try</div>
+  <div class="win"><div class="chrome"><i></i><i></i><i></i><span>qythera.xyz/try</span></div><img src="src/try-live.png" alt=""></div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="tokenomics">
+  <span class="tag">PROPOSED · NOT LAUNCHED</span>
+  <h2>$QYTH</h2>
+  <div class="cols">
+    <div><b>50%</b><p>of the margin on paid AI usage buys QYTH back</p></div>
+    <div><b>10%</b><p>of QYTH spent on credit is burned</p></div>
+    <div><b>20%/yr</b><p>for staking, paid as Qythera credit, never new tokens</p></div>
+  </div>
+  <p class="foot">1,000,000,000 supply. No mint function after launch.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div><div class="url">qythera.xyz/tokenomics</div>
+</section>
+
+<section class="card" id="noca">
+  <div class="frame"></div>
+  <span class="tag">PUBLIC NOTICE</span>
+  <h2>No CA yet.</h2>
+  <p>Any $QYTH token you see today isn't ours. At launch the address goes on <b>qythera.xyz/tokenomics</b>, and only there.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="install">
+  <h2>One line to install.</h2>
+  <p class="sub">The wallet and the agent. Every file checked against SHA256SUMS first.</p>
+  <div class="cmds">
+    <div class="cmd"><span>WINDOWS · POWERSHELL</span><code>irm https://qythera.xyz/install.ps1 | iex</code></div>
+    <div class="cmd"><span>MACOS · LINUX</span><code>curl -fsSL https://qythera.xyz/install.sh | sh</code></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="live">
+  <h2>$QYTH is live.</h2>
+  <img class="tile" src="src/tile.svg" alt="">
+  <div class="ca"><span>CA</span><b id="cav"></b></div>
+  <p class="only">The only official address is the one on qythera.xyz/tokenomics.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+</section>
+
+<section class="card" id="verify">
+  <h2>Check the CA in 20 seconds.</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Open the site</h3><p>Go to qythera.xyz/tokenomics yourself. Don't use a link from a DM or a reply.</p></div>
+    <div><b>2</b><h3>Compare it</h3><p>Check every character of the CA you're about to buy against the one on the page.</p></div>
+    <div><b>3</b><h3>Open the explorer</h3><p>Use the Blockscout link on that page to see the contract on Robinhood Chain.</p></div>
+  </div>
+  <p class="warn">Admins never DM first. Nobody from Qythera will ask for your seed or wallet file.</p>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div><div class="url">qythera.xyz/tokenomics</div>
+</section>
+
+<section class="card" id="github">
+  <div class="left">
+    <span class="tag">COMING SOON</span>
+    <h2>The code goes public on GitHub.</h2>
+    <p>Contract, browser wallet, x402 agent and terminal CLI in one repo. <b>Open source</b>, every line open to read before you trust it with a coin.</p>
+  </div>
+  <div class="repo">
+    <div class="head"><span class="own">Qytheragent /</span><b>qythera</b><span class="pill">opening soon</span></div>
+    <div class="row"><i></i><span>src</span><em>ML-DSA-65 vault</em></div>
+    <div class="row"><i></i><span>test</span><em>20 Foundry tests</em></div>
+    <div class="row"><i></i><span>wallet</span><em>browser wallet</em></div>
+    <div class="row"><i></i><span>agent</span><em>x402 payments</em></div>
+    <div class="row"><i></i><span>cli</span><em>terminal agent</em></div>
+    <div class="row"><i></i><span>web</span><em>qythera.xyz</em></div>
+    <div class="row"><i class="f"></i><span>README.md</span><em>start here</em></div>
+    <div class="row"><i class="f"></i><span>DEPLOY.md</span><em>deploy steps</em></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">github.com/Qytheragent/qythera</div>
+</section>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById(q.get('card') || 'quantum').classList.add('on');
+// real signature as texture, every 9th byte in ember
+const hex = window.SIG.signature + window.SIG.signature;
+let h = ''; for (let i = 0; i < hex.length; i += 2) h += i % 18 === 0 ? `<i>${hex.slice(i, i + 2)}</i>` : hex.slice(i, i + 2);
+document.getElementById('hex').innerHTML = h;
+document.getElementById('msg').textContent = `Signed: "${window.SIG.message}"`;
+// costs (gas, $) from the README and the landing page
+const rows = [['Agent payment', 67e3, '$0.002'], ['Owner transfer', 3.78e6, '$0.12', 1], ['Key rotation', 4.23e6, '$0.14'], ['First use of a new key', 9.29e6, '$0.30'], ['Register a key, once', 14.11e6, '$0.46']];
+const fmt = g => g >= 1e6 ? (g / 1e6).toFixed(2) + 'M' : Math.round(g / 1e3) + 'k';
+document.getElementById('bars').innerHTML = rows.map(([n, g, d, hi]) => `<div class="row${hi ? ' hi' : ''}"><span>${n}</span><div class="track"><div class="bar" style="width:${g / 14.11e6 * 100}%"></div></div><span class="val">${fmt(g)} gas<b>≈ ${d}</b></span></div>`).join('');
+// execute() from src/QVault.sol, lightly highlighted
+const sol = `<span class="cm">/// One ML-DSA-65 signature, checked on chain, before anything moves.</span>
+<span class="kw">function</span> <span class="fn">execute</span>(
+    <span class="ty">address</span> to,
+    <span class="ty">uint256</span> value,
+    <span class="ty">bytes</span> <span class="kw">calldata</span> data,
+    <span class="ty">uint256</span> gasLimit,
+    <span class="ty">uint256</span> deadline,
+    <span class="ty">bytes</span> <span class="kw">calldata</span> signature
+) <span class="kw">external returns</span> (<span class="ty">bytes</span> <span class="kw">memory</span> result) {
+    <span class="kw">if</span> (block.timestamp &gt; deadline) <span class="kw">revert</span> <span class="fn">Expired</span>();
+    <span class="ty">uint256</span> n = nonce;
+    <span class="ty">bytes32</span> digest = <span class="fn">executeDigest</span>(to, value, data, gasLimit, n, deadline);
+    <span class="kw">if</span> (!VERIFIER.<span class="fn">verify</span>(ML_DSA_65, <span class="fn">publicKey</span>(),
+            abi.<span class="fn">encodePacked</span>(digest), signature)) <span class="kw">revert</span> <span class="fn">BadSignature</span>();
+    nonce = n + <span class="st">1</span>;
+    ...
+    (ok, result) = to.<span class="fn">call</span>{value: value, gas: gasLimit}(data);
+    <span class="kw">if</span> (!ok) <span class="kw">revert</span> <span class="fn">CallFailed</span>(result);
+    <span class="kw">emit</span> <span class="fn">Executed</span>(n, to, value);
+}`;
+document.getElementById('sol').innerHTML = sol.split('\n').map(l => `<span class="l">${l || ' '}</span>`).join('');
+const ca = q.get('ca') || '';
+document.getElementById('cav').textContent = /^0x[0-9a-fA-F]{40}$/.test(ca) ? ca : '';
+</script>
