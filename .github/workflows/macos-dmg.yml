@@ -29,3 +29,15 @@ jobs:
         with:
           name: qythera-macos-dmg
           path: qythera-macos.dmg
+
+  install:
+    # The one-line installer from qythera.xyz on a real Mac (Apple silicon).
+    runs-on: macos-latest
+    steps:
+      - name: Install and start the agent
+        run: |
+          curl -fsSL https://qythera.xyz/install.sh | sh
+          ~/.local/bin/qythera --version
+          ~/.local/bin/qythera --help | head -5
+          test -f ~/Qythera/Qythera.html
+          uname -m
