@@ -1,0 +1,31 @@
+# Builds qythera-macos.dmg with Apple's hdiutil (a real UDIF image) and checks that it mounts.
+# Run it from the Actions tab; download the dmg from the run's artifacts.
+name: macOS dmg
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir stage
+          cp wallet/dist/Qythera.html "wallet/macos/HOW TO USE (macOS).txt" stage/
+          hdiutil create -volname Qythera -srcfolder stage -fs HFS+ -format UDZO -ov qythera-macos.dmg
+      - name: Check it verifies and mounts
+        run: |
+          hdiutil verify qythera-macos.dmg
+          # mark it as downloaded from the web, the way a browser would
+          xattr -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" qythera-macos.dmg
+          mnt=$(hdiutil attach -nobrowse -readonly qythera-macos.dmg | awk -F'\t' '/\/Volumes\//{print $NF}')
+          ls -la "$mnt"
+          cmp "$mnt/Qythera.html" wallet/dist/Qythera.html
+          test -f "$mnt/HOW TO USE (macOS).txt"
+          hdiutil detach "$mnt"
+          shasum -a 256 qythera-macos.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qythera-macos-dmg
+          path: qythera-macos.dmg

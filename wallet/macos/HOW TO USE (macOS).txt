@@ -1,0 +1,30 @@
+Qythera for macOS
+
+How to open:
+1. Double-click qythera-macos.dmg. A "Qythera" window opens.
+2. Drag Qythera.html into your Documents folder (or another folder that stays put), then eject the Qythera disk.
+   Do not open it straight from the Qythera disk, because that disk is gone once ejected.
+3. Open Qythera.html from Documents in Chrome (right-click > Open With > Google Chrome).
+Safari may work too, but we have not tested it.
+
+It is a single file: Qythera.html. That is the whole wallet app: nothing to install, no server.
+Every ML-DSA-65 signature is made on your device. The file only connects to a Robinhood Chain RPC
+(testnet or mainnet, whichever you chose when you created the wallet).
+
+IMPORTANT
+- The vault contract and its verifier are NOT AUDITED. Use testnet, or mainnet beta with at most 0.05 ETH per vault.
+- The wallet is stored in the browser you open it with. Always open it with the same browser,
+  and do not move Qythera.html to another folder after the wallet is created.
+- After creating the wallet and again after creating the vault, click "Download backup" and keep the file somewhere else
+  (USB drive, cloud). Without the backup file and the password, funds cannot be recovered.
+
+First steps
+1. Create a wallet, choose a password of at least 10 characters, then pick a network: Testnet (free) or Mainnet beta (real ETH).
+2. Download backup.
+3. Copy the "Gas account" address and fund it with ETH: free on testnet from https://faucet.testnet.chain.robinhood.com,
+   on mainnet send a little real ETH on Robinhood Chain.
+4. Click "Create vault". This sends a few transactions (about 0.002 ETH in total on testnet) and takes a few minutes.
+5. Download backup again so the vault address is saved too.
+6. Fund the vault with ETH (or USDG on testnet), then send with "Send from vault".
+
+Moving to another device: open Qythera there, choose "Restore from backup", then enter the same password.
