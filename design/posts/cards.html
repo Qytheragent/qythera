@@ -154,24 +154,82 @@ h1,h2{font-weight:600;letter-spacing:-.04em;line-height:.98}
 #verify .brand{color:var(--ink)}#verify .url{color:var(--muted)}
 
 /* 11 github: ink graph paper, repo page about to open */
-#github{background:var(--ink);color:var(--paper);
+#github,#open{background:var(--ink);color:var(--paper);
   background-image:linear-gradient(rgba(246,242,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,234,.05) 1px,transparent 1px);background-size:48px 48px}
-#github .left{position:absolute;left:72px;top:96px;width:620px}
-#github .tag{font:600 20px var(--mono);color:var(--ember);letter-spacing:.12em}
-#github h2{margin-top:26px;font-size:92px}
-#github .left p{margin-top:30px;font-size:27px;line-height:1.42;color:#D8CEBF}
-#github .left p b{color:var(--paper);font-weight:600}
-#github .repo{position:absolute;left:770px;top:96px;width:758px;background:#171412;border:1px solid #2E2722;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}
-#github .head{display:flex;align-items:center;gap:14px;padding:24px 28px;border-bottom:1px solid #2E2722;font:500 24px var(--mono)}
-#github .head .own{color:#A99F92}#github .head b{font-weight:600;color:var(--paper)}
-#github .pill{margin-left:auto;font:500 15px var(--mono);color:var(--ember);border:1px solid rgba(217,84,42,.6);border-radius:999px;padding:5px 12px}
-#github .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:6px;padding:15px 28px;border-bottom:1px solid #241F1B;font:400 19px var(--mono);color:#E9E1D6}
-#github .row:last-child{border-bottom:0}
-#github .row i{width:18px;height:15px;border-radius:3px;background:#5F5348;display:block}
-#github .row i.f{width:14px;height:18px;background:none;border:2px solid #5F5348;border-radius:2px}
-#github .row em{font-style:normal;color:#6F655B;font-size:16px}
-#github .row .lock{font-size:15px;color:#4E453E;letter-spacing:.05em}
-#github .url{color:#A99F92}#github .brand{color:var(--paper)}
+#github .left,#open .left{position:absolute;left:72px;top:96px;width:620px}
+#github .tag,#open .tag{font:600 20px var(--mono);color:var(--ember);letter-spacing:.12em}
+#github h2,#open h2{margin-top:26px;font-size:92px}
+#github .left p,#open .left p{margin-top:30px;font-size:27px;line-height:1.42;color:#D8CEBF}
+#github .left p b,#open .left p b{color:var(--paper);font-weight:600}
+#github .repo,#open .repo{position:absolute;left:770px;top:96px;width:758px;background:#171412;border:1px solid #2E2722;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}
+#github .head,#open .head{display:flex;align-items:center;gap:14px;padding:24px 28px;border-bottom:1px solid #2E2722;font:500 24px var(--mono)}
+#github .head .own,#open .head .own{color:#A99F92}#github .head b,#open .head b{font-weight:600;color:var(--paper)}
+#github .pill,#open .pill{margin-left:auto;font:500 15px var(--mono);color:var(--ember);border:1px solid rgba(217,84,42,.6);border-radius:999px;padding:5px 12px}
+#github .row,#open .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:6px;padding:15px 28px;border-bottom:1px solid #241F1B;font:400 19px var(--mono);color:#E9E1D6}
+#github .row:last-child,#open .row:last-child{border-bottom:0}
+#github .row i,#open .row i{width:18px;height:15px;border-radius:3px;background:#5F5348;display:block}
+#github .row i.f,#open .row i.f{width:14px;height:18px;background:none;border:2px solid #5F5348;border-radius:2px}
+#github .row em,#open .row em{font-style:normal;color:#6F655B;font-size:16px}
+#github .row .lock,#open .row .lock{font-size:15px;color:#4E453E;letter-spacing:.05em}
+#github .url,#open .url{color:#A99F92}#github .brand,#open .brand{color:var(--paper)}
+#open .pill{color:#8FD18A;border-color:rgba(143,209,138,.55)}
+
+/* 12 mac: install card, macOS edition */
+#mac{background:#100E0C;color:var(--paper);background-image:radial-gradient(70% 90% at 100% 100%,rgba(217,84,42,.35),transparent 60%)}
+#mac .tag{position:absolute;left:72px;top:84px;font:600 20px var(--mono);color:var(--ember);letter-spacing:.12em}
+#mac h2{position:absolute;left:72px;top:124px;font-size:100px}
+#mac .sub{position:absolute;left:72px;top:262px;font-size:28px;color:#CFC5B6}
+#mac .cmds{position:absolute;left:72px;right:72px;top:350px;display:grid;gap:26px}
+#mac .cmd span{display:block;font:600 18px var(--mono);color:#F08A5D;margin-bottom:10px}
+#mac .cmd code{display:block;font:500 32px var(--mono);background:#1E1A17;border:1px solid #3A322C;border-radius:14px;padding:22px 26px}
+#mac .cmd code em{font-style:normal;color:#A99F92}
+#mac .brand{color:var(--paper)}#mac .url{color:#A99F92}
+
+/* 13 relayer: paper, the signed action with every field locked */
+#relayer{background:var(--paper);color:var(--ink)}
+#relayer h2{position:absolute;left:72px;top:96px;width:620px;font-size:84px}
+#relayer .lead{position:absolute;left:72px;top:400px;width:600px;font-size:27px;line-height:1.42;color:var(--muted)}
+#relayer .rx{position:absolute;left:770px;top:84px;width:758px;background:var(--card);border:1px solid var(--rule);border-radius:20px;box-shadow:0 40px 90px -40px rgba(60,30,10,.4);padding:14px 0}
+#relayer .rx .t{padding:14px 32px 18px;font:600 16px var(--mono);letter-spacing:.12em;color:var(--ember)}
+#relayer .f{display:grid;grid-template-columns:170px 1fr auto;align-items:center;gap:14px;padding:13px 32px;border-top:1px solid #EDE6DA;font:500 20px var(--mono)}
+#relayer .f span:first-child{color:var(--muted);font-weight:400}
+#relayer .f b{font:600 13px var(--mono);letter-spacing:.08em;color:#8A7E70;border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
+#relayer .brand{color:var(--ink)}#relayer .url{color:var(--muted)}
+
+/* 14 x402: ember gradient, the agent's payment log */
+#x402{background:radial-gradient(120% 140% at 0% 0%,#E9733F 0%,var(--ember) 40%,var(--ember2) 100%);color:#FFF6EE}
+#x402 h2{position:absolute;left:72px;top:96px;width:640px;font-size:86px}
+#x402 .lead{position:absolute;left:72px;top:400px;width:600px;font-size:27px;line-height:1.42;color:#FFE4D4}
+#x402 .term{position:absolute;left:770px;top:96px;width:758px;background:#16110E;border-radius:18px;box-shadow:0 50px 100px -40px rgba(40,10,0,.8);overflow:hidden}
+#x402 .bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid #2A221D}
+#x402 .bar i{width:12px;height:12px;border-radius:50%;background:#3A302A}
+#x402 pre{padding:26px 30px;font:400 20px/1.85 var(--mono);color:#E9E1D6;white-space:pre}
+#x402 .g{color:#8FD18A}#x402 .r{color:#FF8A6A}#x402 .d{color:#7C7268}#x402 .o{color:#F3C969}
+#x402 .brand{color:#FFF6EE}#x402 .url{color:#FFE4D4}
+
+/* 15 rotate: ink, same address, key swapped */
+#rotate{background:var(--ink);color:var(--paper);
+  background-image:linear-gradient(rgba(246,242,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,234,.05) 1px,transparent 1px);background-size:48px 48px}
+#rotate h2{position:absolute;left:72px;top:96px;font-size:120px}
+#rotate .lead{position:absolute;left:72px;top:250px;width:900px;font-size:28px;line-height:1.42;color:#D8CEBF}
+#rotate .addr{position:absolute;left:72px;right:72px;top:420px;padding:26px 30px;border:1px solid #3A322C;border-radius:16px;background:#171412;font:500 30px var(--mono)}
+#rotate .addr span{display:block;font:600 16px var(--mono);letter-spacing:.12em;color:#A99F92;margin-bottom:10px}
+#rotate .keys{position:absolute;left:72px;right:72px;top:590px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#rotate .k{padding:24px 28px;border-radius:16px;border:1px solid #3A322C;font:500 22px var(--mono)}
+#rotate .k span{display:block;font:600 16px var(--mono);letter-spacing:.12em;margin-bottom:10px}
+#rotate .k.old{color:#6F655B}#rotate .k.old s{text-decoration-color:var(--ember);text-decoration-thickness:3px}
+#rotate .k.old span{color:#8A7E70}
+#rotate .k.new{border-color:var(--ember);background:rgba(217,84,42,.08)}#rotate .k.new span{color:var(--ember)}
+#rotate .brand{color:var(--paper)}#rotate .url{color:#A99F92}
+
+/* 16 limits: paper, said plainly */
+#limits{background:#FFFDF9;color:var(--ink)}
+#limits .tag{position:absolute;left:72px;top:84px;font:600 20px var(--mono);color:var(--ember);letter-spacing:.12em}
+#limits h2{position:absolute;left:72px;top:124px;font-size:86px;width:1300px}
+#limits ul{position:absolute;left:72px;right:72px;top:330px;list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#limits li{padding:26px 30px;border:1px solid var(--rule);border-radius:16px;background:var(--card);font-size:25px;line-height:1.38;color:var(--muted)}
+#limits li b{display:block;color:var(--ink);font-size:29px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+#limits .brand{color:var(--ink)}#limits .url{color:var(--muted)}
 </style>
 
 <section class="card" id="quantum">
@@ -325,6 +383,91 @@ h1,h2{font-weight:600;letter-spacing:-.04em;line-height:.98}
   </div>
   <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
   <div class="url">github.com/Qytheragent/qythera</div>
+</section>
+<section class="card" id="open">
+  <div class="left">
+    <span class="tag">NOW OPEN SOURCE</span>
+    <h2>The code is public. Read it.</h2>
+    <p>Contract, browser wallet, x402 agent and terminal CLI, all in one repo. <b>Read every line</b> before you trust it with a coin, and run the tests yourself.</p>
+  </div>
+  <div class="repo">
+    <div class="head"><span class="own">Qytheragent /</span><b>qythera</b><span class="pill">Public</span></div>
+    <div class="row"><i></i><span>src</span><em>ML-DSA-65 vault</em></div>
+    <div class="row"><i></i><span>test</span><em>20 Foundry tests</em></div>
+    <div class="row"><i></i><span>wallet</span><em>browser wallet</em></div>
+    <div class="row"><i></i><span>agent</span><em>x402 payments</em></div>
+    <div class="row"><i></i><span>cli</span><em>terminal agent</em></div>
+    <div class="row"><i></i><span>web</span><em>qythera.xyz</em></div>
+    <div class="row"><i class="f"></i><span>README.md</span><em>start here</em></div>
+    <div class="row"><i class="f"></i><span>Releases</span><em>v0.1.0 + SHA256SUMS</em></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">github.com/Qytheragent/qythera</div>
+</section>
+<section class="card" id="mac">
+  <span class="tag">NOW ON MACOS</span>
+  <h2>Qythera runs on your Mac.</h2>
+  <p class="sub">Installed and tested on a real Mac (macOS 15). Every file checked against SHA256SUMS first.</p>
+  <div class="cmds">
+    <div class="cmd"><span>TERMINAL · AGENT + WALLET</span><code>curl -fsSL https://qythera.xyz/install.sh | sh</code></div>
+    <div class="cmd"><span>BY HAND · WALLET ONLY</span><code>qythera-macos.dmg <em>→ drag Qythera.html to Documents</em></code></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">qythera.xyz</div>
+</section>
+<section class="card" id="relayer">
+  <h2>Anyone can send it. Nobody can change it.</h2>
+  <p class="lead">A relayer can pay the gas for your transfer. Everything it could tamper with is inside the post-quantum signature.</p>
+  <div class="rx">
+    <div class="t">SIGNED WITH ML-DSA-65</div>
+    <div class="f"><span>to</span><span>0x7a3f…c91e</span><b>SIGNED</b></div>
+    <div class="f"><span>amount</span><span>0.01 ETH</span><b>SIGNED</b></div>
+    <div class="f"><span>call data</span><span>keccak256(data)</span><b>SIGNED</b></div>
+    <div class="f"><span>gas limit</span><span>100,000</span><b>SIGNED</b></div>
+    <div class="f"><span>nonce</span><span>7</span><b>SIGNED</b></div>
+    <div class="f"><span>deadline</span><span>30 min</span><b>SIGNED</b></div>
+    <div class="f"><span>chain + vault</span><span>4663 · this vault</span><b>SIGNED</b></div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">qythera.xyz</div>
+</section>
+<section class="card" id="x402">
+  <h2>Your agent pays. The vault sets the limit.</h2>
+  <p class="lead">Qythera agents pay for APIs over x402 from a daily allowance. The cap is enforced on chain, not by the agent.</p>
+  <div class="term"><div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="d"># daily allowance: 0.02 USDG</span>
+GET /quote  <span class="o">402</span>  price 0.01 USDG
+vault.spend 0.01 <span class="g">✓</span>  paid  <span class="g">200 OK</span>
+GET /quote  <span class="o">402</span>  price 0.01 USDG
+vault.spend 0.01 <span class="g">✓</span>  paid  <span class="g">200 OK</span>
+GET /quote  <span class="o">402</span>  price 0.01 USDG
+vault.spend 0.01 <span class="r">✗  OverDailyLimit</span>
+<span class="d"># nothing moved. tested on a testnet fork</span></pre></div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">qythera.xyz</div>
+</section>
+<section class="card" id="rotate">
+  <h2>New key. Same address.</h2>
+  <p class="lead">Rotate your post-quantum key with one signature. No migration, no new approvals, and the old key stops working on the spot.</p>
+  <div class="addr"><span>YOUR VAULT · UNCHANGED</span>0x4f2a…e81b</div>
+  <div class="keys">
+    <div class="k old"><span>OLD KEY</span><s>ML-DSA-65 · 1,952 bytes</s></div>
+    <div class="k new"><span>NEW KEY · ACTIVE</span>ML-DSA-65 · 1,952 bytes</div>
+  </div>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">qythera.xyz</div>
+</section>
+<section class="card" id="limits">
+  <span class="tag">SAID PLAINLY</span>
+  <h2>What Qythera doesn't do yet.</h2>
+  <ul>
+    <li><b>Not audited.</b>The vault and the verifier, so mainnet beta is capped at 0.05 ETH per vault.</li>
+    <li><b>No recovery.</b>Lose your key and your backup, and the funds are gone. Keep the backup safe.</li>
+    <li><b>The chain still uses ECDSA.</b>Robinhood Chain, its bridge and L1. We secure your account layer.</li>
+    <li><b>Agent keys are ECDSA.</b>A leaked agent key can lose at most one day's allowance.</li>
+  </ul>
+  <div class="brand"><img src="src/tile.svg" alt="">Qythera</div>
+  <div class="url">qythera.xyz</div>
 </section>
 <script>
 const q = new URLSearchParams(location.search);

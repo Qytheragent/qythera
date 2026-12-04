@@ -13,8 +13,8 @@ if a.ca and not re.fullmatch(r'0x[0-9a-fA-F]{40}', a.ca):
     sys.exit('--ca must be 0x and 40 hex characters')
 
 here = pathlib.Path(__file__).resolve().parent
-BEFORE = ['quantum', 'signature', 'costs', 'agent', 'allowance', 'code', 'try', 'tokenomics', 'noca', 'install', 'github']
-jobs = [('before', n, i + 1) for i, n in enumerate(BEFORE)] + [('after', 'verify', 2)]
+BEFORE = ['quantum', 'signature', 'costs', 'agent', 'allowance', 'code', 'try', 'tokenomics', 'noca', 'install', 'github', 'relayer', 'x402', 'rotate', 'limits']
+jobs = [('before', n, i + 1) for i, n in enumerate(BEFORE)] + [('after', 'verify', 2), ('after', 'open', 3), ('after', 'mac', 4)]
 if a.ca:
     jobs = [('after', 'live', 1), ('after', 'verify', 2)]
 

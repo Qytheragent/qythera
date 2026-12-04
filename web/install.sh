@@ -70,5 +70,5 @@ case ":$PATH:" in
       echo "Type: $BIN/qythera"
     fi ;;
 esac
-[ "$OS" = mac ] && echo "macOS: not yet tested on a Mac. If it doesn't start, tell us what it printed."
+[ "$OS" = mac ] && [ "$ARCH" = arm64 ] && echo "Apple silicon: not yet tested on a real M-series Mac. If it doesn't start, tell us what it printed."
 echo "Without a key, NVIDIA and Anthropic run on Qythera's shared key (limited per day); add your own with /key in the agent. The wallet runs on testnet, or in an unaudited mainnet beta capped at 0.05 ETH."
